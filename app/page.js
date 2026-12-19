@@ -1,4 +1,5 @@
 import Pie from "./components/Pie";
+import Menu from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
 import { siWhatsapp } from "simple-icons";
 
@@ -6,16 +7,19 @@ const WHATSAPP = "https://wa.me/51902549823";
 
 const servicios = [
   {
+    id: "paginas-web",
     titulo: "Páginas web",
     texto:
       "Una página clara y moderna que presenta tu empresa, muestra lo que haces y facilita que te contacten.",
   },
   {
+    id: "tiendas-virtuales",
     titulo: "Tiendas virtuales",
     texto:
       "Vende tus productos por Internet con una tienda atractiva y fácil de usar, para ti y para tus clientes.",
   },
   {
+    id: "diseno-adaptable",
     titulo: "Diseño adaptable",
     texto:
       "Tu página se verá bien en celulares, tablets y computadoras, sin que tus clientes tengan que hacer zoom.",
@@ -88,11 +92,7 @@ export default function Home() {
           <a className="logo" href="#inicio" aria-label="OPEN WEB, ir al inicio">
             OPEN<span>WEB</span>
           </a>
-          <nav className="menu" aria-label="Principal">
-            <a href="#servicios">Servicios</a>
-            <a href="#proceso">Cómo trabajamos</a>
-            <a href="#contacto">Contacto</a>
-          </nav>
+          <Menu />
           <a className="btn btn-chico btn-wsp" href={WHATSAPP}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
               <path d={siWhatsapp.path} />
@@ -133,7 +133,7 @@ export default function Home() {
             </div>
             <ul className="servicios">
               {servicios.map((s) => (
-                <li className="servicio" key={s.titulo}>
+                <li className="servicio" key={s.titulo} id={s.id}>
                   <h3>{s.titulo}</h3>
                   <p>{s.texto}</p>
                 </li>
