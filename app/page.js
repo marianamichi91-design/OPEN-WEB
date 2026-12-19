@@ -1,5 +1,6 @@
 import Pie from "./components/Pie";
 import BotonWhatsapp from "./components/BotonWhatsapp";
+import { siWhatsapp } from "simple-icons";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -92,8 +93,11 @@ export default function Home() {
             <a href="#proceso">Cómo trabajamos</a>
             <a href="#contacto">Contacto</a>
           </nav>
-          <a className="btn btn-chico" href={WHATSAPP}>
-            Cotizar
+          <a className="btn btn-chico btn-wsp" href={WHATSAPP}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d={siWhatsapp.path} />
+            </svg>
+            WhatsApp
           </a>
         </div>
       </header>

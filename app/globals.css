@@ -836,3 +836,14 @@ a.red:hover {
 .legal strong {
   color: var(--tinta);
 }
+
+.btn-wsp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1fa855;
+}
+
+.btn-wsp:hover {
+  background: #23b95f;
+}
