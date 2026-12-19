@@ -1,4 +1,5 @@
 import Pie from "./components/Pie";
+import BotonWhatsapp from "./components/BotonWhatsapp";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -178,6 +179,7 @@ export default function Home() {
       </main>
 
       <Pie />
+      <BotonWhatsapp />
     </>
   );
 }

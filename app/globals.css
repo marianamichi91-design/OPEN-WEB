@@ -695,3 +695,44 @@ a.red:hover {
 .pie .logo {
   color: white;
 }
+
+/* Botón flotante de WhatsApp */
+
+.wsp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1fa855;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 13px 20px 13px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.wsp:hover {
+  background: #23b95f;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .wsp {
+    right: 14px;
+    bottom: 14px;
+    padding: 14px;
+  }
+
+  .wsp-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
