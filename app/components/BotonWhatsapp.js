@@ -1,8 +1,6 @@
 import { siWhatsapp } from "simple-icons";
 
-const ENLACE =
-  "https://wa.me/51902549823?text=" +
-  encodeURIComponent("Hola, quiero cotizar una página web para mi negocio.");
+const ENLACE = "https://wa.me/51902549823";
 
 export default function BotonWhatsapp() {
   return (
