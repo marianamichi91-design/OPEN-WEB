@@ -9,7 +9,7 @@ const WHATSAPP = "https://wa.me/51902549823";
 const REDES = [
   { nombre: "Facebook", url: "", icono: siFacebook },
   { nombre: "Instagram", url: "", icono: siInstagram },
-  { nombre: "TikTok", url: "", icono: siTiktok },
+  { nombre: "TikTok", url: "https://www.tiktok.com/@openweb5", icono: siTiktok },
   { nombre: "X", url: "", icono: siX },
 ];
 
