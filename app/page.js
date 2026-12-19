@@ -1,3 +1,5 @@
+import Pie from "./components/Pie";
+
 const WHATSAPP = "https://wa.me/51902549823";
 
 const servicios = [
@@ -175,9 +177,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="pie">
-        <div className="contenedor">© 2026 OPEN WEB. Todos los derechos reservados.</div>
-      </footer>
+      <Pie />
     </>
   );
 }
