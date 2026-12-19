@@ -10,7 +10,7 @@ const REDES = [
   { nombre: "Facebook", url: "", icono: siFacebook },
   { nombre: "Instagram", url: "https://www.instagram.com/marianamichi91/", icono: siInstagram },
   { nombre: "TikTok", url: "https://www.tiktok.com/@openweb5", icono: siTiktok },
-  { nombre: "X", url: "", icono: siX },
+  { nombre: "X", url: "https://x.com/marianamichi91", icono: siX },
 ];
 
 function Icono({ icono }) {
