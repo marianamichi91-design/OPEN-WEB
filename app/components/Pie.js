@@ -62,6 +62,10 @@ export default function Pie() {
             <ul>
               <li><a href={WHATSAPP}>WhatsApp 902 549 823</a></li>
               <li><a href="/#proceso">Cómo trabajamos</a></li>
+              <li className="pie-horario">
+                <strong>Horario</strong>
+                Lunes a domingo: abierto las 24 horas
+              </li>
             </ul>
           </details>
 

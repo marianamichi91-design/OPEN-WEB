@@ -910,3 +910,15 @@ a.red:hover {
 .servicio {
   scroll-margin-top: 90px;
 }
+
+.pie-horario {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+  color: var(--texto-oscuro);
+}
+
+.pie-horario strong {
+  color: white;
+  font-weight: 600;
+}
