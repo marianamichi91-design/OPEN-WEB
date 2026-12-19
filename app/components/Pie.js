@@ -7,7 +7,7 @@ const WHATSAPP = "https://wa.me/51902549823";
 
 // Pega aquí el enlace de cada red. Si queda vacío, el ícono se muestra sin enlace.
 const REDES = [
-  { nombre: "Facebook", url: "", icono: siFacebook },
+  { nombre: "Facebook", url: "https://www.facebook.com/profile.php?id=61596705848040", icono: siFacebook },
   { nombre: "Instagram", url: "https://www.instagram.com/marianamichi91/", icono: siInstagram },
   { nombre: "TikTok", url: "https://www.tiktok.com/@openweb5", icono: siTiktok },
   { nombre: "X", url: "https://x.com/marianamichi91", icono: siX },
