@@ -1,0 +1,31 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071329;color:white;line-height:1.6}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29204b}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#a855f7}
+nav a{color:white;text-decoration:none;margin-left:25px}
+.hero{text-align:center;padding:100px 20px 85px;background:radial-gradient(circle at top,#30205d,#071329 65%)}
+.tag{color:#c4a3ff;letter-spacing:3px;font-size:13px}
+h1{font-size:55px;margin:18px 0}
+h1 span{color:#a855f7}
+.hero p{max-width:650px;margin:15px auto 30px;color:#d5d9e6;font-size:19px}
+.btn{display:inline-block;background:#792be8;color:white;text-decoration:none;padding:15px 30px;border-radius:7px;font-weight:bold}
+.btn:hover{background:#963fff}
+section{padding:75px 8%;text-align:center}
+h2{font-size:34px;margin-bottom:15px}
+.sub{color:#b9bfd0;margin-bottom:40px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.service{background:#101e38;border:1px solid #332456;padding:30px 22px;border-radius:13px}
+.service .emoji{font-size:38px}
+.service h3{margin:15px 0;color:#c49aff}
+.service p{color:#c4cada}
+.about{background:#0d1930}
+.contact{background:linear-gradient(120deg,#29134d,#101b36)}
+.contact p{margin:15px 0 28px;color:#e0d9ef}
+footer{text-align:center;padding:25px;color:#aeb6c9;border-top:1px solid #29204b}
+@media(max-width:600px){
+header{flex-direction:column;gap:12px}
+nav a{margin:0 8px;font-size:13px}
+h1{font-size:38px}
+.hero{padding:75px 20px}
+}
