@@ -42,7 +42,7 @@ export default function Pie() {
       <div className="contenedor">
         <div className="pie-grid">
           <div className="pie-marca">
-            <a className="logo" href="#inicio" aria-label="OPEN WEB, ir al inicio">
+            <a className="logo" href="/#inicio" aria-label="OPEN WEB, ir al inicio">
               OPEN<span>WEB</span>
             </a>
             <p>Páginas web y tiendas virtuales para negocios que quieren crecer en Internet.</p>
@@ -51,9 +51,9 @@ export default function Pie() {
           <details className="pie-sec" open>
             <summary>Servicios</summary>
             <ul>
-              <li><a href="#servicios">Páginas web</a></li>
-              <li><a href="#servicios">Tiendas virtuales</a></li>
-              <li><a href="#servicios">Diseño adaptable</a></li>
+              <li><a href="/#servicios">Páginas web</a></li>
+              <li><a href="/#servicios">Tiendas virtuales</a></li>
+              <li><a href="/#servicios">Diseño adaptable</a></li>
             </ul>
           </details>
 
@@ -61,7 +61,7 @@ export default function Pie() {
             <summary>Contacto</summary>
             <ul>
               <li><a href={WHATSAPP}>WhatsApp 902 549 823</a></li>
-              <li><a href="#proceso">Cómo trabajamos</a></li>
+              <li><a href="/#proceso">Cómo trabajamos</a></li>
             </ul>
           </details>
 
@@ -84,6 +84,13 @@ export default function Pie() {
             </ul>
           </details>
         </div>
+
+        <nav className="pie-legal" aria-label="Información legal">
+          <a href="/terminos">Términos y condiciones</a>
+          <a href="/cookies">Política de cookies</a>
+          <a href="/privacidad">Política de privacidad</a>
+          <a href="/datos-personales">Datos personales</a>
+        </nav>
 
         <div className="pie-base">© 2026 OPEN WEB. Todos los derechos reservados.</div>
       </div>
