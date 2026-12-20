@@ -1,7 +1,6 @@
 import Pie from "./components/Pie";
 import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
-import Persona from "./components/Persona";
 import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
 import { EJEMPLOS } from "./ejemplos/datos";
@@ -109,7 +108,16 @@ export default function Home() {
               </div>
             </div>
             <div className="visual">
-              <Persona className="visual-persona" />
+              <div className="visual-foto">
+                <Image
+                  src="/asesora-open-web.webp"
+                  alt="Asesora de OPEN WEB sonriendo en su escritorio, junto a una laptop con el logo de OPEN WEB"
+                  width={960}
+                  height={960}
+                  priority
+                  sizes="(max-width: 900px) 90vw, 480px"
+                />
+              </div>
               <div className="burbuja">
                 <span className="burbuja-icono">
                   <Icono d={whatsapp} size={20} />
