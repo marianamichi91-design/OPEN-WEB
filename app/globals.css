@@ -1580,3 +1580,111 @@ body.sin-scroll {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Cotizador: botones de categoría (los precios aparecen al elegir una) */
+
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 1100px) {
+  .sello-1,
+  .sello-2 {
+    right: 0;
+  }
+}
+
+.coti-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.coti-cat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--tinta);
+  background: white;
+  border: 1px solid #e2ddf3;
+  border-radius: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.coti-cat:hover {
+  border-color: #b9a2ec;
+  transform: translateY(-1px);
+}
+
+.coti-cat.activa {
+  border-color: var(--violeta);
+  box-shadow: 0 0 0 1px var(--violeta), 0 12px 24px -16px rgba(121, 43, 232, 0.6);
+}
+
+.coti-cat-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f1ebff;
+  color: var(--violeta);
+}
+
+.coti-cat.activa .coti-cat-ico {
+  background: var(--violeta);
+  color: white;
+}
+
+.coti-cat-txt b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.coti-cat-txt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.coti-ayuda {
+  color: var(--tinta-suave);
+  font-size: 16px;
+  text-align: center;
+  padding: 18px;
+  border: 1px dashed #cfc5ea;
+  border-radius: 14px;
+}
+
+.coti-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--violeta);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .coti-cats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.coti-resultados {
+  scroll-margin-top: 84px;
+}

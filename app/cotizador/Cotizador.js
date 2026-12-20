@@ -1,8 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIAS, ENLACE_PAGO, WHATSAPP_NUMERO } from "./precios";
 import { EJEMPLOS } from "../ejemplos/datos";
+import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft } from "lucide-react";
+
+const ICONO_CAT = {
+  "Comercio y ventas": Store,
+  "Salud, belleza y bienestar": HeartPulse,
+  "Servicios profesionales": Briefcase,
+  "Construcción, industria y agro": HardHat,
+  "Turismo, eventos y entretenimiento": Plane,
+  "Educación y organizaciones": GraduationCap,
+  "Transporte y servicios técnicos": Truck,
+};
 
 const NOMBRE_MODELO = Object.fromEntries(EJEMPLOS.map((e) => [e.slug, e.nombre]));
 
@@ -16,12 +27,22 @@ const TODOS = CATEGORIAS.flatMap((c) => c.sectores.map((s) => ({ ...s, cat: c.no
 
 export default function Cotizador() {
   const [busqueda, setBusqueda] = useState("");
-  const [categoria, setCategoria] = useState("Todas");
+  const [categoria, setCategoria] = useState(null); // ninguna elegida al inicio
   const [carrito, setCarrito] = useState([]); // lista de números de sector
+  const resultadosRef = useRef(null);
+
+  // Al elegir una categoría, baja suavemente hasta sus rubros y precios.
+  useEffect(() => {
+    if (categoria && resultadosRef.current) {
+      resultadosRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [categoria]);
 
   const grupos = useMemo(() => {
     const q = normal(busqueda.trim());
-    return CATEGORIAS.filter((c) => categoria === "Todas" || c.nombre === categoria)
+    // Sin búsqueda ni categoría elegida, no se muestra ningún rubro: solo los botones de categoría.
+    if (!q && !categoria) return [];
+    return CATEGORIAS.filter((c) => q || c.nombre === categoria)
       .map((c) => ({
         ...c,
         sectores: c.sectores.filter((s) => !q || normal(s.nombre).includes(q) || normal(c.nombre).includes(q)),
@@ -58,21 +79,44 @@ export default function Cotizador() {
           />
         </label>
 
-        <div className="coti-chips" role="group" aria-label="Filtrar por categoría">
-          {["Todas", ...CATEGORIAS.map((c) => c.nombre)].map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={c === categoria ? "activo" : ""}
-              aria-pressed={c === categoria}
-              onClick={() => setCategoria(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+        {!busqueda.trim() && (
+          <div className="coti-cats" role="group" aria-label="Elige la categoría de tu negocio">
+            {CATEGORIAS.map((c) => {
+              const Ico = ICONO_CAT[c.nombre];
+              const desde = Math.min(...c.sectores.map((x) => x.precio));
+              const activa = categoria === c.nombre;
+              return (
+                <button
+                  key={c.nombre}
+                  type="button"
+                  className={`coti-cat${activa ? " activa" : ""}`}
+                  aria-pressed={activa}
+                  onClick={() => setCategoria(activa ? null : c.nombre)}
+                >
+                  <span className="coti-cat-ico">{Ico && <Ico size={22} strokeWidth={1.8} aria-hidden="true" />}</span>
+                  <span className="coti-cat-txt">
+                    <b>{c.nombre}</b>
+                    <small>{c.sectores.length} rubros · desde {soles(desde)}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
-        {grupos.length === 0 && (
+        {!busqueda.trim() && !categoria && (
+          <p className="coti-ayuda">Toca la categoría de tu negocio para ver los rubros y sus precios.</p>
+        )}
+
+        <div ref={resultadosRef} className="coti-resultados" />
+
+        {categoria && !busqueda.trim() && (
+          <button type="button" className="coti-volver" onClick={() => setCategoria(null)}>
+            <ArrowLeft size={16} aria-hidden="true" /> Ver todas las categorías
+          </button>
+        )}
+
+        {grupos.length === 0 && busqueda.trim() && (
           <p className="coti-vacio">
             No encontramos ese rubro. Escríbenos por WhatsApp y te cotizamos igual.
           </p>
