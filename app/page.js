@@ -1,7 +1,9 @@
 import Pie from "./components/Pie";
 import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
+import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
+import { EJEMPLOS } from "./ejemplos/datos";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -158,6 +160,45 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="oscuro ejemplos" id="ejemplos">
+          <div className="contenedor">
+            <div className="cabeza-seccion">
+              <h2>Ejemplos de lo que podemos crear</h2>
+              <p>
+                Páginas web y tiendas virtuales para distintos tipos de negocio.
+                Entra a cada una y pruébala como lo haría tu cliente.
+              </p>
+            </div>
+            <ul className="galeria">
+              {EJEMPLOS.map((e) => (
+                <li key={e.slug}>
+                  <a className="ejemplo" href={`/ejemplos/${e.slug}`}>
+                    <div className="ejemplo-img">
+                      <Image
+                        src={`/ejemplos/${e.slug}.webp`}
+                        alt={`Vista de la página de ejemplo ${e.nombre}`}
+                        width={640}
+                        height={400}
+                        sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px"
+                      />
+                    </div>
+                    <div className="ejemplo-info">
+                      <span className="ejemplo-tipo">{e.tipo} · {e.rubro}</span>
+                      <h3>{e.nombre}</h3>
+                      <p>{e.texto}</p>
+                      <span className="ejemplo-ver">Ver ejemplo →</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="ejemplos-nota">
+              Son diseños de muestra con negocios ficticios. Tu página se hace a
+              medida, con tu marca, tus productos y tus colores.
+            </p>
           </div>
         </section>
 

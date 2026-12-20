@@ -9,6 +9,7 @@ const SERVICIOS = [
 ];
 
 const ENLACES = [
+  { texto: "Ejemplos", href: "/#ejemplos" },
   { texto: "Por qué elegirnos", href: "/#confianza" },
   { texto: "Cómo trabajamos", href: "/#proceso" },
   { texto: "Contacto", href: "/#contacto" },

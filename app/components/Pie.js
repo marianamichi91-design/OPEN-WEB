@@ -28,6 +28,7 @@ export default function Pie() {
               <li><a href="/#paginas-web">Páginas web</a></li>
               <li><a href="/#tiendas-virtuales">Tiendas virtuales</a></li>
               <li><a href="/#diseno-adaptable">Diseño adaptable</a></li>
+              <li><a href="/#ejemplos">Ver ejemplos</a></li>
             </ul>
           </div>
 
