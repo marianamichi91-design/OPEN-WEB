@@ -195,26 +195,26 @@ export default function Cotizador() {
                           <span className="sr"> de página para {s.nombre}</span>
                         </a>
                       )}
-                      <a
-                        className="coti-wsp"
-                        href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
-                          `Hola OPEN WEB, quiero información sobre la página web para ${s.nombre} (${soles(s.precio)}).`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Consultar por WhatsApp sobre ${s.nombre}`}
-                        title="Consultar por WhatsApp"
-                      >
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                          <path d={whatsapp} />
-                        </svg>
-                        <span className="coti-wsp-txt">WhatsApp</span>
-                      </a>
                     </div>
                   </li>
                 );
               })}
             </ul>
+            {categoria && !busqueda.trim() && (
+              <a
+                className="btn btn-wsp coti-wsp-cat"
+                href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
+                  `Hola OPEN WEB, quiero información sobre las páginas web para ${c.nombre}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d={whatsapp} />
+                </svg>
+                Consultar por WhatsApp sobre {c.nombre}
+              </a>
+            )}
           </div>
         ))}
       </div>
