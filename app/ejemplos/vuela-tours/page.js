@@ -30,7 +30,7 @@ export default function VuelaTours() {
   return (
     <Marco tema="t-vuela">
       <Cabecera
-        marca="Vuela Tours ✈"
+        marca="Vuela Tours"
         enlaces={[["Paquetes", "#paquetes"], ["Por qué viajar con nosotros", "#nosotros"], ["Consultas", "#consultas"]]}
         boton={["Cotizar viaje", "#consultas"]}
       />
@@ -49,7 +49,7 @@ export default function VuelaTours() {
               <a className="ej-boton borde" href="#consultas">Hacer una consulta</a>
             </div>
           </div>
-          <Arte figuras={["🏔️","✈️","🧳"]} />
+          <Arte figuras={["MountainSnow","Plane","Luggage"]} />
         </div>
       </section>
 

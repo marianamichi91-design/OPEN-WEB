@@ -1,4 +1,5 @@
 import BarraEjemplo from "./BarraEjemplo";
+import { Ico } from "./iconos";
 
 // Piezas comunes de los ejemplos: marco, cabecera y pie del negocio ficticio.
 export function Marco({ tema, children }) {
@@ -44,9 +45,9 @@ export function Arte({ figuras = [] }) {
   const [a, b, c] = figuras;
   return (
     <div className="ej-arte" aria-hidden="true">
-      {a && <span className="ej-chip c1">{a}</span>}
-      {b && <span className="ej-chip c2">{b}</span>}
-      {c && <span className="ej-chip c3">{c}</span>}
+      {a && <span className="ej-chip c1"><Ico nombre={a} /></span>}
+      {b && <span className="ej-chip c2"><Ico nombre={b} /></span>}
+      {c && <span className="ej-chip c3"><Ico nombre={c} /></span>}
     </div>
   );
 }

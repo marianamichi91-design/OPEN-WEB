@@ -42,7 +42,7 @@ export default function SaborCriollo() {
               <a className="ej-boton borde" href="#ubicacion">Reservar por WhatsApp</a>
             </div>
           </div>
-          <Arte figuras={["🍲","🌶️","🍋"]} />
+          <Arte figuras={["Soup","ChefHat","Citrus"]} />
         </div>
       </section>
 

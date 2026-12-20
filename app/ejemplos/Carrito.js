@@ -1,11 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Ico } from "./iconos";
 
 const soles = (n) => `S/ ${n.toFixed(2)}`;
 
 // Catálogo con carrito funcional (solo de muestra: no procesa pedidos reales).
-export default function Carrito({ productos, categorias, textoBoton = "Agregar al carrito", tallas }) {
+export default function Carrito({ productos, categorias, textoBoton = "Agregar al carrito" }) {
   const [filtro, setFiltro] = useState("Todo");
   const [items, setItems] = useState({});
   const [abierto, setAbierto] = useState(false);
@@ -47,14 +48,14 @@ export default function Carrito({ productos, categorias, textoBoton = "Agregar a
           <li key={p.id} className="ej-producto">
             <div className="ej-foto" style={{ background: p.fondo }}>
               {p.etiqueta && <span className="ej-etiqueta">{p.etiqueta}</span>}
-              <span className="ej-figura" aria-hidden="true">{p.figura}</span>
+              <span className="ej-figura" style={{ color: p.color }}><Ico nombre={p.icono} /></span>
             </div>
             <div className="ej-producto-info">
               <h3>{p.nombre}</h3>
               <p className="ej-detalle">{p.detalle}</p>
-              {tallas && (
+              {p.tallas && (
                 <div className="ej-tallas" aria-label="Tallas disponibles">
-                  {tallas.map((t) => (
+                  {p.tallas.map((t) => (
                     <span key={t}>{t}</span>
                   ))}
                 </div>
@@ -107,7 +108,7 @@ export default function Carrito({ productos, categorias, textoBoton = "Agregar a
                     .filter((p) => items[p.id])
                     .map((p) => (
                       <li key={p.id}>
-                        <span className="ej-mini" style={{ background: p.fondo }} aria-hidden="true">{p.figura}</span>
+                        <span className="ej-mini" style={{ background: p.fondo, color: p.color }}><Ico nombre={p.icono} /></span>
                         <span className="ej-panel-nombre">
                           {p.nombre}
                           <small>{items[p.id]} × {soles(p.precio)}</small>

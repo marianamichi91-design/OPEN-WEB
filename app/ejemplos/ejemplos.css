@@ -471,9 +471,15 @@
 }
 
 .ej-figura {
-  font-size: 72px;
-  line-height: 1;
-  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.18));
+  display: grid;
+  place-items: center;
+  width: 44%;
+  aspect-ratio: 1;
+}
+
+.ej-figura svg {
+  width: 100%;
+  height: 100%;
 }
 
 .ej-etiqueta {
@@ -676,8 +682,12 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  font-size: 26px;
   flex: none;
+}
+
+.ej-mini svg {
+  width: 26px;
+  height: 26px;
 }
 
 .ej-panel-nombre {
@@ -725,7 +735,7 @@
   }
 
   .ej-figura {
-    font-size: 52px;
+    width: 46%;
   }
 
   .ej-agregar {
@@ -938,4 +948,22 @@
 .t-criollo .ej-chip.c1 {
   background: transparent;
   box-shadow: none;
+}
+
+.ej-chip {
+  color: var(--acento);
+}
+
+.ej-chip svg {
+  width: 48%;
+  height: 48%;
+}
+
+.t-criollo .ej-chip.c1 {
+  color: #b5341f;
+}
+
+.t-criollo .ej-chip.c1 svg {
+  width: 34%;
+  height: 34%;
 }

@@ -21,7 +21,7 @@ export default function EstudioBrillo() {
   return (
     <Marco tema="t-brillo">
       <Cabecera
-        marca="Estudio Brillo ✦"
+        marca="Estudio Brillo"
         enlaces={[["Servicios", "#servicios"], ["Equipo", "#equipo"], ["Reservas", "#reservas"]]}
         boton={["Reservar cita", "#reservas"]}
       />
@@ -40,7 +40,7 @@ export default function EstudioBrillo() {
               <a className="ej-boton borde" href="#servicios">Ver precios</a>
             </div>
           </div>
-          <Arte figuras={["💇‍♀️","💅","💄"]} />
+          <Arte figuras={["Scissors","Sparkles","Flower2"]} />
         </div>
       </section>
 
