@@ -1757,3 +1757,73 @@ body {
   font-weight: 600;
   color: var(--tinta-suave);
 }
+
+/* Botón de WhatsApp en cada rubro */
+
+.coti-acciones {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+
+.coti-wsp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #1fa855;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.coti-wsp:hover {
+  background: #23b95f;
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .coti-wsp-txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .coti-wsp {
+    width: 46px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .coti-acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .coti-acciones .coti-modelo,
+  .coti-acciones .coti-wsp {
+    padding: 10px 12px;
+    border-radius: 0;
+  }
+
+  .coti-acciones .coti-modelo {
+    border-bottom-left-radius: 12px;
+  }
+
+  .coti-acciones .coti-wsp {
+    border-bottom-right-radius: 12px;
+  }
+
+  .coti-acciones .coti-modelo:only-child {
+    grid-column: 1 / -1;
+    border-bottom-right-radius: 12px;
+  }
+}

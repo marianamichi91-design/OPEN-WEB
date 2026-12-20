@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { CATEGORIAS, ENLACE_PAGO, WHATSAPP_NUMERO } from "./precios";
 import { EJEMPLOS } from "../ejemplos/datos";
+import { whatsapp } from "../components/iconos";
 import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft } from "lucide-react";
 
 const ICONO_CAT = {
@@ -177,22 +178,39 @@ export default function Cotizador() {
                       <span className="coti-precio">{soles(s.precio)}</span>
                       <span className="coti-accion">{dentro ? "Agregado" : "Agregar"}</span>
                     </button>
-                    {s.modelo && (
+                    <div className="coti-acciones">
+                      {s.modelo && (
+                        <a
+                          className="coti-modelo"
+                          href={`/ejemplos/${s.modelo}`}
+                          target="_blank"
+                          rel="noopener"
+                          title={`Modelo de ejemplo: ${NOMBRE_MODELO[s.modelo]}`}
+                        >
+                          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" strokeWidth="2" />
+                            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2" />
+                          </svg>
+                          Ver modelo
+                          <span className="sr"> de página para {s.nombre}</span>
+                        </a>
+                      )}
                       <a
-                        className="coti-modelo"
-                        href={`/ejemplos/${s.modelo}`}
+                        className="coti-wsp"
+                        href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
+                          `Hola OPEN WEB, quiero información sobre la página web para ${s.nombre} (${soles(s.precio)}).`
+                        )}`}
                         target="_blank"
-                        rel="noopener"
-                        title={`Modelo de ejemplo: ${NOMBRE_MODELO[s.modelo]}`}
+                        rel="noopener noreferrer"
+                        aria-label={`Consultar por WhatsApp sobre ${s.nombre}`}
+                        title="Consultar por WhatsApp"
                       >
-                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" strokeWidth="2" />
-                          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2" />
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                          <path d={whatsapp} />
                         </svg>
-                        Ver modelo
-                        <span className="sr"> de página para {s.nombre}</span>
+                        <span className="coti-wsp-txt">WhatsApp</span>
                       </a>
-                    )}
+                    </div>
                   </li>
                 );
               })}
