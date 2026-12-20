@@ -200,21 +200,6 @@ export default function Cotizador() {
                 );
               })}
             </ul>
-            {categoria && !busqueda.trim() && (
-              <a
-                className="btn btn-wsp coti-wsp-cat"
-                href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(
-                  `Hola OPEN WEB, quiero información sobre las páginas web para ${c.nombre}.`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                  <path d={whatsapp} />
-                </svg>
-                Consultar por WhatsApp sobre {c.nombre}
-              </a>
-            )}
           </div>
         ))}
       </div>

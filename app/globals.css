@@ -1835,3 +1835,13 @@ body {
   text-align: center;
   gap: 10px;
 }
+
+/* En celular: barra del carrito a la izquierda, botón de WhatsApp a la derecha */
+@media (max-width: 900px) {
+  .coti-barra {
+    left: 14px;
+    right: auto;
+    bottom: 14px;
+    transform: none;
+  }
+}
