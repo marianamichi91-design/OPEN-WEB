@@ -5,6 +5,7 @@ import BotonWhatsapp from "./components/BotonWhatsapp";
 import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
 import { EJEMPLOS } from "./ejemplos/datos";
+import Cotizador from "./cotizador/Cotizador";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -192,6 +193,37 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="claro precios" id="precios">
+          <div className="contenedor">
+            <div className="cabeza-seccion">
+              <h2>Precios por rubro</h2>
+              <p>
+                Busca el rubro de tu negocio, agrégalo al carrito y mira el precio
+                de tu página web al instante.
+              </p>
+            </div>
+            <Cotizador />
+          </div>
+        </section>
+
+        <section className="oscuro" id="proceso">
+          <div className="contenedor">
+            <div className="cabeza-seccion">
+              <h2>Cómo trabajamos</h2>
+              <p>Tres pasos simples para tener tu página en línea.</p>
+            </div>
+            <ol className="pasos">
+              {pasos.map((p, i) => (
+                <li className="paso" key={p.titulo}>
+                  <span className="paso-num">{i + 1}</span>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section className="confianza" id="confianza">
           <div className="contenedor">
             <div className="cabeza-seccion">
@@ -214,24 +246,6 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="oscuro" id="proceso">
-          <div className="contenedor">
-            <div className="cabeza-seccion">
-              <h2>Cómo trabajamos</h2>
-              <p>Tres pasos simples para tener tu página en línea.</p>
-            </div>
-            <ol className="pasos">
-              {pasos.map((p, i) => (
-                <li className="paso" key={p.titulo}>
-                  <span className="paso-num">{i + 1}</span>
-                  <h3>{p.titulo}</h3>
-                  <p>{p.texto}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 

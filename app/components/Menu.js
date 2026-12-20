@@ -10,6 +10,7 @@ const SERVICIOS = [
 
 const ENLACES = [
   { texto: "Ejemplos", href: "/#ejemplos" },
+  { texto: "Precios", href: "/#precios" },
   { texto: "Por qué elegirnos", href: "/#confianza" },
   { texto: "Cómo trabajamos", href: "/#proceso" },
   { texto: "Contacto", href: "/#contacto" },
@@ -37,7 +38,6 @@ export default function Menu() {
 
   return (
     <nav className="menu" aria-label="Principal">
-      <a href="/#inicio">Inicio</a>
 
       <div
         className="menu-drop"
@@ -88,7 +88,7 @@ export function MenuMovil() {
   useEffect(() => {
     if (!abierto) return;
     const esc = (e) => e.key === "Escape" && setAbierto(false);
-    const ancho = window.matchMedia("(min-width: 901px)");
+    const ancho = window.matchMedia("(min-width: 1101px)");
     const cerrarSiEscritorio = () => ancho.matches && setAbierto(false);
     document.addEventListener("keydown", esc);
     ancho.addEventListener("change", cerrarSiEscritorio);

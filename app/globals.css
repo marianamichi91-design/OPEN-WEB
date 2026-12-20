@@ -1014,7 +1014,7 @@ body.sin-scroll {
   overflow: hidden;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .menu {
     display: none;
   }
@@ -1022,6 +1022,9 @@ body.sin-scroll {
   .hamburguesa {
     display: flex;
   }
+}
+
+@media (max-width: 900px) {
 
   .razones {
     grid-template-columns: 1fr;
@@ -1032,7 +1035,7 @@ body.sin-scroll {
   }
 }
 
-@media (min-width: 641px) and (max-width: 900px) {
+@media (min-width: 641px) and (max-width: 1100px) {
   .panel-movil {
     inset: 68px 0 0 0;
   }
@@ -1176,5 +1179,335 @@ body.sin-scroll {
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* Precios por rubro (cotizador con carrito) */
+
+.precios {
+  background: var(--hielo);
+}
+
+.coti {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.coti-buscar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #d3cde9;
+  border-radius: 14px;
+  padding: 0 18px;
+  color: var(--tinta-suave);
+  margin-bottom: 16px;
+}
+
+.coti-buscar:focus-within {
+  border-color: var(--violeta);
+  box-shadow: 0 0 0 4px rgba(121, 43, 232, 0.15);
+}
+
+.coti-buscar input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--tinta);
+  padding: 16px 0;
+  min-width: 0;
+}
+
+.coti-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.coti-chips button {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #d3cde9;
+  background: white;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.coti-chips button.activo {
+  background: var(--violeta);
+  border-color: var(--violeta);
+  color: white;
+}
+
+.coti-vacio {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  color: var(--tinta-suave);
+}
+
+.coti-grupo {
+  margin-bottom: 28px;
+}
+
+.coti-grupo h3 {
+  font-size: 20px;
+  color: var(--tinta);
+  margin-bottom: 10px;
+}
+
+.coti-grupo ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.coti-fila {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--tinta);
+  background: white;
+  border: 1px solid #e2ddf3;
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.coti-fila:hover {
+  border-color: #b9a2ec;
+}
+
+.elegido .coti-fila {
+  border-color: var(--violeta);
+  box-shadow: 0 0 0 1px var(--violeta);
+}
+
+.coti-check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid #c9bfe6;
+  color: transparent;
+}
+
+.coti-check.on {
+  background: var(--violeta);
+  border-color: var(--violeta);
+  color: white;
+}
+
+.coti-nombre {
+  font-weight: 600;
+}
+
+.coti-precio {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.coti-accion {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--violeta);
+  min-width: 70px;
+  text-align: right;
+}
+
+.coti-carrito {
+  position: sticky;
+  top: 90px;
+  background: var(--noche);
+  color: white;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 30px 60px -30px rgba(7, 19, 41, 0.6);
+  scroll-margin-top: 90px;
+}
+
+.coti-carrito h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.coti-carrito-vacio {
+  color: var(--texto-oscuro);
+  font-size: 16px;
+}
+
+.coti-items {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.coti-items li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1d2a4a;
+}
+
+.coti-items span {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.coti-items small {
+  display: block;
+  font-weight: 400;
+  color: var(--texto-oscuro);
+  font-size: 14px;
+}
+
+.coti-items b {
+  font-family: var(--display);
+  white-space: nowrap;
+}
+
+.coti-items button {
+  background: #16264a;
+  border: 0;
+  color: var(--texto-oscuro);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.coti-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.coti-total b {
+  font-family: var(--display);
+  font-size: 30px;
+}
+
+.coti-pedir,
+.coti-pagar {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.coti-pagar {
+  margin-top: 10px;
+}
+
+.coti-nota {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--texto-oscuro);
+}
+
+.coti-barra {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .coti {
+    grid-template-columns: 1fr;
+  }
+
+  .coti-carrito {
+    position: static;
+  }
+
+  .coti-barra {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--noche);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px 10px 10px;
+    border-radius: 999px;
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+  }
+
+  .coti-barra-num {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--violeta);
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .coti-fila {
+    grid-template-columns: auto 1fr auto;
+    gap: 6px 12px;
+    padding: 14px;
+  }
+
+  .coti-accion {
+    display: none;
+  }
+
+  .coti-precio {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .coti-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -24px;
+    padding: 0 24px 4px;
+    scrollbar-width: none;
+  }
+
+  .coti-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .coti-chips button {
+    flex: none;
   }
 }
