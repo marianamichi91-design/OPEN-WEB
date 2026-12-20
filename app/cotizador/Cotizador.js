@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { CATEGORIAS, ENLACE_PAGO, WHATSAPP_NUMERO } from "./precios";
 import { EJEMPLOS } from "../ejemplos/datos";
 import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft } from "lucide-react";
@@ -16,6 +17,7 @@ const ICONO_CAT = {
 };
 
 const NOMBRE_MODELO = Object.fromEntries(EJEMPLOS.map((e) => [e.slug, e.nombre]));
+const EJEMPLO = Object.fromEntries(EJEMPLOS.map((e) => [e.slug, e]));
 
 const soles = (n) => `S/ ${n.toLocaleString("en-US")}`;
 
@@ -115,6 +117,36 @@ export default function Cotizador() {
             <ArrowLeft size={16} aria-hidden="true" /> Ver todas las categorías
           </button>
         )}
+
+        {categoria && !busqueda.trim() && (() => {
+          const cat = CATEGORIAS.find((c) => c.nombre === categoria);
+          const modelos = [...new Set(cat.sectores.map((x) => x.modelo).filter(Boolean))];
+          return (
+            <div className="coti-ejemplos">
+              <p className="coti-ejemplos-tit">
+                {modelos.length > 1 ? "Ejemplos de páginas para esta categoría" : "Ejemplo de página para esta categoría"}
+              </p>
+              <div className="coti-ejemplos-lista">
+                {modelos.map((slug) => (
+                  <a key={slug} className="coti-ejemplo" href={`/ejemplos/${slug}`} target="_blank" rel="noopener">
+                    <Image
+                      src={`/ejemplos/${slug}.webp`}
+                      alt={`Vista del ejemplo ${EJEMPLO[slug].nombre}`}
+                      width={640}
+                      height={400}
+                      sizes="(max-width: 560px) 90vw, 300px"
+                    />
+                    <span className="coti-ejemplo-info">
+                      <small>{EJEMPLO[slug].tipo} · {EJEMPLO[slug].rubro}</small>
+                      <b>{EJEMPLO[slug].nombre}</b>
+                      <span className="coti-ejemplo-ver">Ver ejemplo completo →</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         {grupos.length === 0 && busqueda.trim() && (
           <p className="coti-vacio">

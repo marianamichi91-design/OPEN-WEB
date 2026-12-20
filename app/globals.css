@@ -1688,3 +1688,72 @@ body {
 .coti-resultados {
   scroll-margin-top: 84px;
 }
+
+/* Ejemplo visual dentro de la categoría elegida */
+
+.coti-ejemplos {
+  margin-bottom: 24px;
+}
+
+.coti-ejemplos-tit {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--tinta-suave);
+  margin-bottom: 10px;
+}
+
+.coti-ejemplos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.coti-ejemplo {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #e2ddf3;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--tinta);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.coti-ejemplo:hover {
+  border-color: var(--violeta);
+  transform: translateY(-2px);
+}
+
+.coti-ejemplo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  border-bottom: 1px solid #eee9f8;
+}
+
+.coti-ejemplo-info {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px 14px;
+}
+
+.coti-ejemplo-info small {
+  color: var(--violeta);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.coti-ejemplo-info b {
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.coti-ejemplo-ver {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+}
