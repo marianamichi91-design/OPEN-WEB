@@ -1511,3 +1511,72 @@ body.sin-scroll {
     flex: none;
   }
 }
+
+/* Botón "Ver modelo" junto a cada rubro */
+
+.coti-grupo li {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.coti-grupo li .coti-fila {
+  flex: 1;
+  min-width: 0;
+}
+
+.coti-modelo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #e2ddf3;
+  background: white;
+  color: var(--tinta-suave);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.coti-modelo:hover {
+  border-color: var(--violeta);
+  color: var(--violeta);
+}
+
+@media (max-width: 560px) {
+  .coti-grupo li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .coti-grupo li .coti-fila {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .coti-modelo {
+    justify-content: center;
+    padding: 9px 14px;
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    background: #faf9fe;
+  }
+}
+
+.coti {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.coti > * {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .coti {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
