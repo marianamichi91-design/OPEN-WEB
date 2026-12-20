@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
 import { EJEMPLOS } from "./ejemplos/datos";
 import Cotizador from "./cotizador/Cotizador";
+import Portafolio from "./portafolio/Portafolio";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -156,13 +157,15 @@ export default function Home() {
           </div>
         </section>
 
+        <Portafolio />
+
         <section className="oscuro ejemplos" id="ejemplos">
           <div className="contenedor">
             <div className="cabeza-seccion">
-              <h2>Ejemplos de lo que podemos crear</h2>
+              <h2>Diseños de muestra</h2>
               <p>
-                Páginas web y tiendas virtuales para distintos tipos de negocio.
-                Entra a cada una y pruébala como lo haría tu cliente.
+                Ejemplos que creamos para mostrar lo que podemos hacer en distintos
+                rubros. Son negocios ficticios: entra y pruébalos como lo haría tu cliente.
               </p>
             </div>
             <ul className="galeria">
@@ -170,6 +173,7 @@ export default function Home() {
                 <li key={e.slug}>
                   <a className="ejemplo" href={`/ejemplos/${e.slug}`}>
                     <div className="ejemplo-img">
+                      <span className="etiqueta-muestra">Diseño de muestra</span>
                       <Image
                         src={`/ejemplos/${e.slug}.webp`}
                         alt={`Vista de la página de ejemplo ${e.nombre}`}
@@ -189,8 +193,8 @@ export default function Home() {
               ))}
             </ul>
             <p className="ejemplos-nota">
-              Son diseños de muestra con negocios ficticios. Tu página se hace a
-              medida, con tu marca, tus productos y tus colores.
+              Estos no son clientes reales. Tu página se hace a medida, con tu marca,
+              tus productos y tus colores.
             </p>
           </div>
         </section>
