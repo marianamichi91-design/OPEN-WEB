@@ -10,8 +10,8 @@
   --tinta-suave: #4d4866;
   --texto-oscuro: #d5d9e6;
 
-  --display: "Bricolage Grotesque Variable", "Segoe UI", sans-serif;
-  --cuerpo: "Instrument Sans Variable", "Segoe UI", sans-serif;
+  --display: var(--fuente-display), "Segoe UI", system-ui, sans-serif;
+  --cuerpo: var(--fuente-cuerpo), "Segoe UI", system-ui, sans-serif;
 }
 
 *,
@@ -128,8 +128,8 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(7, 19, 41, 0.88);
-  backdrop-filter: blur(10px);
+  /* Fondo sólido: así la cabecera se ve igual sobre secciones claras y oscuras. */
+  background: var(--noche);
   border-bottom: 1px solid #1d2a4a;
 }
 
@@ -535,12 +535,13 @@ h3 {
     font-size: 17px;
   }
 
-  .menu {
-    display: none;
-  }
-
   .cabecera-in {
     height: 62px;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 23px;
   }
 
   .lead {
@@ -584,18 +585,12 @@ h3 {
   color: #aeb6c9;
 }
 
-.pie-sec summary {
+.pie-titulo {
   font-family: var(--display);
   font-weight: 700;
   font-size: 18px;
   color: white;
-  list-style: none;
   margin-bottom: 14px;
-  cursor: default;
-}
-
-.pie-sec summary::-webkit-details-marker {
-  display: none;
 }
 
 .pie-sec ul {
@@ -651,44 +646,13 @@ a.red:hover {
   }
 
   .pie-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
   }
 
-  .pie-marca {
-    margin-bottom: 28px;
-  }
-
-  .pie-sec {
-    border-top: 1px solid #1d2a4a;
-    padding: 18px 0;
-  }
-
-  .pie-sec summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0;
-    cursor: pointer;
-  }
-
-  .pie-sec summary::after {
-    content: "+";
-    font-size: 26px;
-    font-weight: 400;
-    line-height: 1;
-  }
-
-  .pie-sec[open] summary {
-    margin-bottom: 14px;
-  }
-
-  .pie-sec[open] summary::after {
-    content: "\2212";
-  }
-
-  .pie-base {
-    margin-top: 12px;
+  .pie-marca,
+  .pie-redes {
+    grid-column: 1 / -1;
   }
 }
 
@@ -703,15 +667,13 @@ a.red:hover {
   right: 20px;
   bottom: 20px;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
   background: #1fa855;
   color: white;
-  text-decoration: none;
-  font-weight: 600;
-  padding: 13px 20px 13px 16px;
-  border-radius: 999px;
+  border-radius: 50%;
   box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.55);
   transition: background 0.15s ease, transform 0.15s ease;
 }
@@ -721,19 +683,20 @@ a.red:hover {
   transform: translateY(-2px);
 }
 
+/* Solo aparece cuando hay margen libre a la derecha, para no tapar texto.
+   En pantallas más chicas la cabecera ya muestra el botón de WhatsApp. */
+@media (max-width: 1279px) {
+  .wsp-escritorio {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .wsp {
     right: 14px;
     bottom: 14px;
-    padding: 14px;
-  }
-
-  .wsp-texto {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    width: 56px;
+    height: 56px;
   }
 }
 
@@ -770,12 +733,7 @@ a.red:hover {
   .pie-legal {
     flex-direction: column;
     gap: 14px;
-    margin-top: 8px;
-    border-top: 1px solid #1d2a4a;
-  }
-
-  .pie-legal + .pie-base {
-    margin-top: 22px;
+    margin-top: 36px;
   }
 }
 
@@ -921,4 +879,193 @@ a.red:hover {
 .pie-horario strong {
   color: white;
   font-weight: 600;
+}
+
+/* Botones con ícono */
+
+.btn-con-icono {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Por qué elegirnos */
+
+.confianza {
+  background: white;
+  color: var(--tinta);
+  padding: 96px 0;
+}
+
+.confianza .cabeza-seccion p {
+  color: var(--tinta-suave);
+}
+
+.razones {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.razon {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--hielo);
+  border: 1px solid #e2ddf3;
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.razon svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--violeta);
+  color: white;
+}
+
+.razon h3 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.razon p {
+  color: var(--tinta-suave);
+}
+
+/* Menú de celular (tres rayas) */
+
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 11px;
+  margin-right: -6px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.hamburguesa.activa span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburguesa.activa span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburguesa.activa span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.panel-movil {
+  position: fixed;
+  inset: 62px 0 0 0;
+  z-index: 15;
+  background: var(--noche);
+  overflow-y: auto;
+  padding: 16px 0 40px;
+}
+
+.panel-movil[hidden] {
+  display: none;
+}
+
+.panel-movil nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-movil a:not(.btn) {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid #1d2a4a;
+  color: white;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.panel-movil a.panel-sub {
+  padding: 11px 0 11px 16px;
+  font-family: var(--cuerpo);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--texto-oscuro);
+}
+
+.panel-titulo {
+  padding: 18px 0 4px;
+  color: var(--lavanda);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-cta {
+  margin-top: 28px;
+  justify-content: center;
+}
+
+body.sin-scroll {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+
+  .hamburguesa {
+    display: flex;
+  }
+
+  .razones {
+    grid-template-columns: 1fr;
+  }
+
+  .confianza {
+    padding: 72px 0;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .panel-movil {
+    inset: 68px 0 0 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .razon {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn-wsp.btn-chico {
+    padding: 9px 12px;
+  }
+}
+
+.pie-sec a {
+  white-space: nowrap;
 }

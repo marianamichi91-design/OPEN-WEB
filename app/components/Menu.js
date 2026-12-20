@@ -8,6 +8,13 @@ const SERVICIOS = [
   { texto: "Diseño adaptable", href: "/#diseno-adaptable" },
 ];
 
+const ENLACES = [
+  { texto: "Por qué elegirnos", href: "/#confianza" },
+  { texto: "Cómo trabajamos", href: "/#proceso" },
+  { texto: "Contacto", href: "/#contacto" },
+];
+
+// Menú de escritorio (con "Servicios" desplegable).
 export default function Menu() {
   const [abierto, setAbierto] = useState(false);
   const ref = useRef(null);
@@ -64,8 +71,70 @@ export default function Menu() {
         )}
       </div>
 
-      <a href="/#proceso">Cómo trabajamos</a>
-      <a href="/#contacto">Contacto</a>
+      {ENLACES.map((e) => (
+        <a key={e.href} href={e.href}>
+          {e.texto}
+        </a>
+      ))}
     </nav>
+  );
+}
+
+// Menú de celular: botón de tres rayas que abre un panel debajo de la cabecera.
+export function MenuMovil() {
+  const [abierto, setAbierto] = useState(false);
+
+  useEffect(() => {
+    if (!abierto) return;
+    const esc = (e) => e.key === "Escape" && setAbierto(false);
+    const ancho = window.matchMedia("(min-width: 901px)");
+    const cerrarSiEscritorio = () => ancho.matches && setAbierto(false);
+    document.addEventListener("keydown", esc);
+    ancho.addEventListener("change", cerrarSiEscritorio);
+    document.body.classList.add("sin-scroll");
+    return () => {
+      document.removeEventListener("keydown", esc);
+      ancho.removeEventListener("change", cerrarSiEscritorio);
+      document.body.classList.remove("sin-scroll");
+    };
+  }, [abierto]);
+
+  const cerrar = () => setAbierto(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        className={`hamburguesa${abierto ? " activa" : ""}`}
+        aria-expanded={abierto}
+        aria-controls="menu-movil"
+        aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+        onClick={() => setAbierto((v) => !v)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <div id="menu-movil" className={`panel-movil${abierto ? " abierto" : ""}`} hidden={!abierto}>
+        <nav className="contenedor" aria-label="Principal (celular)">
+          <a href="/#inicio" onClick={cerrar}>Inicio</a>
+          <p className="panel-titulo">Servicios</p>
+          {SERVICIOS.map((s) => (
+            <a key={s.href} href={s.href} onClick={cerrar} className="panel-sub">
+              {s.texto}
+            </a>
+          ))}
+          {ENLACES.map((e) => (
+            <a key={e.href} href={e.href} onClick={cerrar}>
+              {e.texto}
+            </a>
+          ))}
+          <a className="btn btn-wsp panel-cta" href="https://wa.me/51902549823" onClick={cerrar}>
+            Escríbenos por WhatsApp
+          </a>
+        </nav>
+      </div>
+    </>
   );
 }

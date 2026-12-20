@@ -1,7 +1,7 @@
 import Pie from "./components/Pie";
-import Menu from "./components/Menu";
+import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
-import { siWhatsapp } from "simple-icons";
+import { Icono, whatsapp } from "./components/iconos";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -23,6 +23,25 @@ const servicios = [
     titulo: "Diseño adaptable",
     texto:
       "Tu página se verá bien en celulares, tablets y computadoras, sin que tus clientes tengan que hacer zoom.",
+  },
+];
+
+const razones = [
+  {
+    titulo: "Ves el diseño antes de publicar",
+    texto: "Te mostramos la propuesta y la ajustamos contigo hasta que te guste.",
+  },
+  {
+    titulo: "Atención directa por WhatsApp",
+    texto: "Nos escribes y conversamos sin formularios ni vueltas.",
+  },
+  {
+    titulo: "Pensada para celulares",
+    texto: "La mayoría de tus clientes te buscará desde el celular, y ahí se verá impecable.",
+  },
+  {
+    titulo: "Reglas claras",
+    texto: "Términos, privacidad y tratamiento de datos personales publicados y a la vista.",
   },
 ];
 
@@ -94,11 +113,10 @@ export default function Home() {
           </a>
           <Menu />
           <a className="btn btn-chico btn-wsp" href={WHATSAPP}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d={siWhatsapp.path} />
-            </svg>
+            <Icono d={whatsapp} size={18} />
             WhatsApp
           </a>
+          <MenuMovil />
         </div>
       </header>
 
@@ -113,7 +131,8 @@ export default function Home() {
                 empresa crezca, conecte con más clientes y llegue más lejos.
               </p>
               <div className="acciones">
-                <a className="btn" href={WHATSAPP}>
+                <a className="btn btn-con-icono" href={WHATSAPP}>
+                  <Icono d={whatsapp} size={20} />
                   Cotiza por WhatsApp
                 </a>
                 <a className="enlace" href="#servicios">
@@ -142,14 +161,36 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="confianza" id="confianza">
+          <div className="contenedor">
+            <div className="cabeza-seccion">
+              <h2>Por qué elegir OPEN WEB</h2>
+              <p>
+                Trabajamos para que tu negocio tenga una imagen digital
+                profesional, sin complicarte.
+              </p>
+            </div>
+            <ul className="razones">
+              {razones.map((r) => (
+                <li className="razon" key={r.titulo}>
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <div>
+                    <h3>{r.titulo}</h3>
+                    <p>{r.texto}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="oscuro" id="proceso">
           <div className="contenedor">
             <div className="cabeza-seccion">
-              <h2>Conoce OPEN WEB</h2>
-              <p>
-                Trabajamos para que tu negocio tenga una imagen digital
-                profesional. Así es como lo hacemos.
-              </p>
+              <h2>Cómo trabajamos</h2>
+              <p>Tres pasos simples para tener tu página en línea.</p>
             </div>
             <ol className="pasos">
               {pasos.map((p, i) => (
@@ -173,7 +214,8 @@ export default function Home() {
               </p>
             </div>
             <div className="cierre-accion">
-              <a className="btn btn-grande" href={WHATSAPP}>
+              <a className="btn btn-grande btn-con-icono" href={WHATSAPP}>
+                <Icono d={whatsapp} size={22} />
                 Escríbenos al 902 549 823
               </a>
               <p>Te respondemos por WhatsApp.</p>
@@ -183,7 +225,7 @@ export default function Home() {
       </main>
 
       <Pie />
-      <BotonWhatsapp />
+      <BotonWhatsapp soloEscritorio />
     </>
   );
 }

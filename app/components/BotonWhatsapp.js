@@ -1,20 +1,18 @@
-import { siWhatsapp } from "simple-icons";
+import { Icono, whatsapp } from "./iconos";
 
 const ENLACE = "https://wa.me/51902549823";
 
-export default function BotonWhatsapp() {
+// soloEscritorio: en celular se oculta porque la cabecera ya tiene el botón de WhatsApp siempre visible.
+export default function BotonWhatsapp({ soloEscritorio = false }) {
   return (
     <a
-      className="wsp"
+      className={`wsp${soloEscritorio ? " wsp-escritorio" : ""}`}
       href={ENLACE}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
     >
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
-        <path d={siWhatsapp.path} />
-      </svg>
-      <span className="wsp-texto">WhatsApp</span>
+      <Icono d={whatsapp} size={30} />
     </a>
   );
 }
