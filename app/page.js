@@ -1,4 +1,5 @@
 import Logo from "./components/Logo";
+import BuscadorCabecera from "./components/BuscadorCabecera";
 import Pie from "./components/Pie";
 import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
@@ -78,6 +79,7 @@ export default function Home() {
       <header className="cabecera">
         <div className="contenedor cabecera-in">
           <Logo href="#inicio" />
+          <BuscadorCabecera />
           <Menu />
           <a className="btn btn-chico btn-wsp" href={WHATSAPP}>
             <Icono d={whatsapp} size={18} />
@@ -198,8 +200,8 @@ export default function Home() {
             <div className="cabeza-seccion">
               <h2>Precios por rubro</h2>
               <p>
-                Busca el rubro de tu negocio, agrégalo al carrito y mira el precio
-                de tu página web al instante.
+                Elige la categoría de tu negocio (o búscala arriba), agrega tu rubro
+                al carrito y mira el precio de tu página web al instante.
               </p>
             </div>
             <Cotizador />

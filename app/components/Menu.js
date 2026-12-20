@@ -16,6 +16,9 @@ const ENLACES = [
   { texto: "Contacto", href: "/#contacto" },
 ];
 
+// Siempre visibles en la barra de escritorio; los demás ("menu-extra") aparecen en pantallas grandes.
+const ESCRITORIO = ["/#ejemplos", "/#precios", "/#contacto"];
+
 // Menú de escritorio (con "Servicios" desplegable).
 export default function Menu() {
   const [abierto, setAbierto] = useState(false);
@@ -73,7 +76,7 @@ export default function Menu() {
       </div>
 
       {ENLACES.map((e) => (
-        <a key={e.href} href={e.href}>
+        <a key={e.href} href={e.href} className={ESCRITORIO.includes(e.href) ? undefined : "menu-extra"}>
           {e.texto}
         </a>
       ))}

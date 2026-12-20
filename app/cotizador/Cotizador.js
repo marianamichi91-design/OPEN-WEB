@@ -33,6 +33,20 @@ export default function Cotizador() {
   const [categoria, setCategoria] = useState(null); // ninguna elegida al inicio
   const [carrito, setCarrito] = useState([]); // lista de números de sector
   const resultadosRef = useRef(null);
+  const [destacado, setDestacado] = useState(null);
+
+  // El buscador de la cabecera avisa qué rubro eligió el cliente.
+  useEffect(() => {
+    const alElegir = (e) => {
+      setBusqueda("");
+      setCategoria(e.detail.categoria);
+      setDestacado(e.detail.n);
+      setTimeout(() => resultadosRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      setTimeout(() => setDestacado(null), 2600);
+    };
+    window.addEventListener("openweb:rubro", alElegir);
+    return () => window.removeEventListener("openweb:rubro", alElegir);
+  }, []);
 
   // Al elegir una categoría, baja suavemente hasta sus rubros y precios.
   useEffect(() => {
@@ -68,19 +82,6 @@ export default function Cotizador() {
   return (
     <div className="coti">
       <div className="coti-lista">
-        <label className="coti-buscar">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <span className="sr">Busca tu rubro</span>
-          <input
-            type="search"
-            placeholder="Busca tu rubro: restaurante, abogado, gimnasio…"
-            value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-          />
-        </label>
 
         {!busqueda.trim() && (
           <div className="coti-cats" role="group" aria-label="Elige la categoría de tu negocio">
@@ -162,7 +163,7 @@ export default function Cotizador() {
               {c.sectores.map((s) => {
                 const dentro = carrito.includes(s.n);
                 return (
-                  <li key={s.n} className={dentro ? "elegido" : ""}>
+                  <li key={s.n} className={`${dentro ? "elegido" : ""}${destacado === s.n ? " destello" : ""}`}>
                     <button
                       type="button"
                       className="coti-fila"

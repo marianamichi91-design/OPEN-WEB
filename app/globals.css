@@ -1845,3 +1845,182 @@ body {
     transform: none;
   }
 }
+
+/* Buscador en la cabecera */
+
+.logo {
+  margin-right: 0;
+}
+
+.buscador-cab {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.buscador-cab-campo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #101e38;
+  border: 1px solid #263559;
+  color: #9aa6c2;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.buscador-cab-campo:focus-within {
+  border-color: var(--violeta-claro);
+  background: #13234a;
+}
+
+.buscador-cab-campo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: white;
+  font: inherit;
+  font-size: 15px;
+}
+
+.buscador-cab-campo input::placeholder {
+  color: #8b97b5;
+}
+
+.buscador-cab-lista {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  list-style: none;
+  background: white;
+  color: var(--tinta);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.buscador-cab-lista button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.buscador-cab-lista button.activo {
+  background: #f1ebff;
+}
+
+.buscador-cab-lista span {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.buscador-cab-lista small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--tinta-suave);
+}
+
+.buscador-cab-lista b {
+  font-family: var(--display);
+  white-space: nowrap;
+  color: var(--violeta);
+}
+
+.buscador-cab-vacio {
+  padding: 12px;
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+.buscador-cab-vacio a {
+  color: var(--violeta);
+  font-weight: 600;
+}
+
+/* Rubro resaltado al llegar desde el buscador */
+@keyframes destello {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(121, 43, 232, 0); }
+  30% { box-shadow: 0 0 0 6px rgba(121, 43, 232, 0.35); }
+}
+
+.destello .coti-fila {
+  border-color: var(--violeta);
+  animation: destello 1.3s ease 2;
+}
+
+/* Celular: el buscador pasa a una segunda fila dentro de la cabecera */
+@media (max-width: 640px) {
+  .cabecera-in {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 62px;
+    padding: 10px 0;
+    row-gap: 10px;
+  }
+
+  .cabecera-in .logo {
+    margin-right: auto;
+  }
+
+  .buscador-cab {
+    order: 10;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .buscador-cab-campo {
+    height: 40px;
+  }
+
+  .panel-movil {
+    inset: 115px 0 0 0;
+  }
+
+  section[id] {
+    scroll-margin-top: 116px;
+  }
+
+  .coti-resultados,
+  .coti-carrito {
+    scroll-margin-top: 130px;
+  }
+}
+
+/* «Por qué elegirnos» y «Cómo trabajamos» en la barra solo si hay espacio */
+.menu .menu-extra {
+  display: none;
+}
+
+@media (min-width: 1400px) {
+  .cabecera .contenedor {
+    width: min(1320px, 100% - 48px);
+  }
+
+  .menu .menu-extra {
+    display: inline;
+  }
+
+  .menu {
+    gap: 24px;
+  }
+}
