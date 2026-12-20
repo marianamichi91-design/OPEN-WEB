@@ -216,169 +216,126 @@ h3 {
   gap: 14px 28px;
 }
 
-/* Maqueta de tienda (decorativa) */
+/* Portada: persona sonriente con burbuja de chat */
 
-.maqueta {
+.visual {
   position: relative;
-  padding: 0 0 40px 0;
+  max-width: 480px;
+  margin-inline: auto;
+  width: 100%;
+  padding: 10px 0 20px;
 }
 
-.navegador {
-  background: #f7f6fc;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
-  width: 92%;
+.visual-persona {
+  display: block;
+  width: 82%;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 30px 50px rgba(121, 43, 232, 0.35));
 }
 
-.navegador-barra {
+.burbuja {
+  position: absolute;
+  left: -8%;
+  bottom: 2%;
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 11px 14px;
-  background: #e4e0f3;
-}
-
-.navegador-barra i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #b9b2d6;
-}
-
-.navegador-barra span {
-  margin-left: 12px;
-  flex: 1;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 290px;
   background: white;
-  border-radius: 6px;
-  padding: 2px 12px;
-  font-size: 13px;
+  color: var(--tinta);
+  padding: 14px 16px;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.55);
+}
+
+.burbuja b {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.burbuja p {
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--tinta-suave);
 }
 
-.sitio {
-  padding: 16px 18px 20px;
-}
-
-.sitio-menu {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.sitio-menu b {
-  font-family: var(--display);
-  color: var(--tinta);
-  font-size: 15px;
-  margin-right: auto;
-}
-
-.sitio-menu span {
-  width: 34px;
-  height: 7px;
-  border-radius: 4px;
-  background: #d3cde9;
-}
-
-.sitio-portada {
-  background: linear-gradient(120deg, #2b1459, var(--violeta));
-  border-radius: 10px;
-  padding: 26px 22px;
-  margin-bottom: 14px;
-}
-
-.linea {
-  height: 12px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.9);
-  margin-bottom: 10px;
-}
-
-.l1 {
-  width: 62%;
-}
-
-.l2 {
-  width: 40%;
-  background: rgba(255, 255, 255, 0.5);
-  margin-bottom: 18px;
-}
-
-.boton-falso {
-  width: 84px;
-  height: 22px;
-  border-radius: 6px;
-  background: white;
-}
-
-.sitio-productos {
+.burbuja-icono {
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.producto {
-  aspect-ratio: 1 / 1;
-  border-radius: 8px;
-}
-
-.p1 {
-  background: linear-gradient(140deg, #e5d6ff, #b98cf5);
-}
-
-.p2 {
-  background: linear-gradient(140deg, #cfd9ff, #8aa2ee);
-}
-
-.p3 {
-  background: linear-gradient(140deg, #f6d5ee, #d98ac9);
-}
-
-.celular {
-  position: absolute;
-  right: -4px;
-  bottom: 0;
-  width: 31%;
-  min-width: 124px;
-  background: #f7f6fc;
-  border: 5px solid var(--noche);
-  outline: 1px solid #2b3b63;
-  border-radius: 24px;
-  padding: 14px 10px 12px;
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7);
-}
-
-.celular-notch {
-  width: 34%;
-  height: 5px;
-  border-radius: 3px;
-  background: #cfc9e6;
-  margin: 0 auto 10px;
-}
-
-.celular-portada {
-  height: 56px;
-  border-radius: 8px;
-  background: linear-gradient(120deg, #2b1459, var(--violeta));
-  margin-bottom: 8px;
-}
-
-.celular-fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.celular-carrito {
-  background: var(--violeta);
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1fa855;
   color: white;
-  text-align: center;
-  font-size: 12px;
+}
+
+.sello {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--medianoche);
+  border: 1px solid #2b3b63;
+  color: white;
+  font-size: 15px;
   font-weight: 600;
-  padding: 7px;
-  border-radius: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.sello svg {
+  color: #4ade80;
+}
+
+.sello-1 {
+  right: -6%;
+  top: 6%;
+}
+
+.sello-2 {
+  right: -8%;
+  top: 62%;
+}
+
+@media (max-width: 640px) {
+  .visual-persona {
+    width: 78%;
+  }
+
+  .burbuja {
+    left: 0;
+    bottom: -6%;
+    max-width: 250px;
+    padding: 12px 14px;
+  }
+
+  .burbuja p {
+    font-size: 14px;
+  }
+
+  .sello {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .sello-1 {
+    right: 0;
+    top: 0;
+  }
+
+  .sello-2 {
+    display: none;
+  }
+
+  .visual {
+    padding-top: 36px;
+    margin-bottom: 24px;
+  }
 }
 
 /* Secciones */

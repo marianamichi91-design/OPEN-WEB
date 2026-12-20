@@ -1,6 +1,7 @@
 import Pie from "./components/Pie";
 import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
+import Persona from "./components/Persona";
 import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
 import { EJEMPLOS } from "./ejemplos/datos";
@@ -62,46 +63,11 @@ const pasos = [
   },
 ];
 
-function Maqueta() {
+function Check() {
   return (
-    <div className="maqueta" aria-hidden="true">
-      <div className="navegador">
-        <div className="navegador-barra">
-          <i />
-          <i />
-          <i />
-          <span>tu-negocio.pe</span>
-        </div>
-        <div className="sitio">
-          <div className="sitio-menu">
-            <b>Tu tienda</b>
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="sitio-portada">
-            <div className="linea l1" />
-            <div className="linea l2" />
-            <div className="boton-falso" />
-          </div>
-          <div className="sitio-productos">
-            <div className="producto p1" />
-            <div className="producto p2" />
-            <div className="producto p3" />
-          </div>
-        </div>
-      </div>
-
-      <div className="celular">
-        <div className="celular-notch" />
-        <div className="celular-portada" />
-        <div className="celular-fila">
-          <div className="producto p2" />
-          <div className="producto p1" />
-        </div>
-        <div className="celular-carrito">Ver pedido</div>
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -142,7 +108,24 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <Maqueta />
+            <div className="visual">
+              <Persona className="visual-persona" />
+              <div className="burbuja">
+                <span className="burbuja-icono">
+                  <Icono d={whatsapp} size={20} />
+                </span>
+                <div>
+                  <b>OPEN WEB</b>
+                  <p>¡Hola! Cuéntame de tu negocio y te ayudo a tenerlo en Internet.</p>
+                </div>
+              </div>
+              <div className="sello sello-1">
+                <Check /> Diseño revisado contigo
+              </div>
+              <div className="sello sello-2">
+                <Check /> Perfecta en celular
+              </div>
+            </div>
           </div>
         </section>
 
