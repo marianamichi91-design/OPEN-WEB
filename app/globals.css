@@ -2279,3 +2279,211 @@ body {
     gap: 20px;
   }
 }
+
+/* Métodos de pago (dentro del carrito) */
+
+.pagos {
+  margin-top: 4px;
+}
+
+.pagos-tit {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.pagos-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.pagos-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid #263559;
+  background: #101e38;
+  color: var(--texto-oscuro);
+  cursor: pointer;
+}
+
+.pagos-tab.activo.pagos-yape {
+  background: #742284;
+  border-color: #a24bb3;
+  color: white;
+}
+
+.pagos-tab.activo.pagos-plin {
+  background: #00a0b0;
+  border-color: #3cc8d4;
+  color: white;
+}
+
+.pagos-tab.activo.pagos-tarjeta {
+  background: white;
+  border-color: white;
+  color: var(--tinta);
+}
+
+.pagos-panel {
+  background: #0e1b36;
+  border: 1px solid #1d2a4a;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.pagos-qr {
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 10px;
+  background: white;
+  padding: 8px;
+}
+
+.pagos-monto {
+  font-size: 15px;
+  color: var(--texto-oscuro);
+  margin-bottom: 8px;
+}
+
+.pagos-monto b {
+  color: white;
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.pagos-numero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #16264a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.pagos-numero span {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pagos-numero small {
+  display: block;
+  font-family: var(--cuerpo);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--texto-oscuro);
+  letter-spacing: 0;
+}
+
+.pagos-numero button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: var(--violeta);
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.pagos-pasos {
+  margin: 0 0 14px 1.2em;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--texto-oscuro);
+}
+
+.pagos-texto {
+  font-size: 14px;
+  color: var(--texto-oscuro);
+  margin-bottom: 14px;
+}
+
+.pagos-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pagos-seguro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #8fd6a9;
+}
+
+.pagos-solo-pedido {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--lavanda);
+  text-align: center;
+}
+
+/* Franja de medios de pago en el pie */
+
+.pie-pagos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 32px;
+  font-size: 14px;
+  color: #aeb6c9;
+}
+
+.pago-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+}
+
+.pago-chip.yape {
+  background: #742284;
+}
+
+.pago-chip.plin {
+  background: #00a0b0;
+}
+
+.pago-chip.tarjeta {
+  background: white;
+  color: var(--tinta);
+}
+
+.pagos-numero span {
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .pagos-numero span {
+    font-size: 19px;
+  }
+}

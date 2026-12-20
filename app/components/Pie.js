@@ -1,5 +1,6 @@
 import Logo from "./Logo";
 import { Icono, facebook, instagram, tiktok, x } from "./iconos";
+import { CreditCard } from "lucide-react";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -62,6 +63,15 @@ export default function Pie() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div className="pie-pagos" aria-label="Medios de pago">
+          <span>Medios de pago:</span>
+          <span className="pago-chip yape">Yape</span>
+          <span className="pago-chip plin">Plin</span>
+          <span className="pago-chip tarjeta">
+            <CreditCard size={15} aria-hidden="true" /> Tarjeta de crédito o débito
+          </span>
         </div>
 
         <nav className="pie-legal" aria-label="Información legal">

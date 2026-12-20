@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { CATEGORIAS, ENLACE_PAGO, WHATSAPP_NUMERO } from "./precios";
+import { CATEGORIAS, PAGOS, WHATSAPP_NUMERO } from "./precios";
+import Pagos from "./Pagos";
 import { EJEMPLOS } from "../ejemplos/datos";
 import { whatsapp } from "../components/iconos";
 import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft } from "lucide-react";
@@ -33,6 +34,16 @@ export default function Cotizador() {
   const [categoria, setCategoria] = useState(null); // ninguna elegida al inicio
   const [carrito, setCarrito] = useState([]); // lista de números de sector
   const resultadosRef = useRef(null);
+  const carritoRef = useRef(null);
+  const [carritoVisible, setCarritoVisible] = useState(false);
+
+  // Oculta la barra "Ver carrito" cuando el carrito ya está en pantalla.
+  useEffect(() => {
+    if (!carritoRef.current || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(([e]) => setCarritoVisible(e.isIntersecting), { threshold: 0.15 });
+    obs.observe(carritoRef.current);
+    return () => obs.disconnect();
+  }, []);
   const [destacado, setDestacado] = useState(null);
 
   // El buscador de la cabecera avisa qué rubro eligió el cliente.
@@ -73,11 +84,6 @@ export default function Cotizador() {
   const alternar = (n) =>
     setCarrito((c) => (c.includes(n) ? c.filter((x) => x !== n) : [...c, n]));
 
-  const mensaje =
-    "Hola OPEN WEB, quiero cotizar mi página web:\n" +
-    elegidos.map((s) => `• ${s.nombre}: ${soles(s.precio)}`).join("\n") +
-    `\nTotal: ${soles(total)}`;
-  const enlaceWsp = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
 
   return (
     <div className="coti">
@@ -205,7 +211,7 @@ export default function Cotizador() {
         ))}
       </div>
 
-      <aside className="coti-carrito" id="carrito" aria-label="Tu carrito">
+      <aside className="coti-carrito" id="carrito" aria-label="Tu carrito" ref={carritoRef}>
         <h3>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -239,22 +245,15 @@ export default function Cotizador() {
               <span>Total</span>
               <b>{soles(total)}</b>
             </div>
-            <a className="btn btn-wsp coti-pedir" href={enlaceWsp} target="_blank" rel="noopener noreferrer">
-              Enviar pedido por WhatsApp
-            </a>
-            {ENLACE_PAGO && (
-              <a className="btn coti-pagar" href={ENLACE_PAGO} target="_blank" rel="noopener noreferrer">
-                Pagar en línea
-              </a>
-            )}
+            <Pagos total={total} detalle={elegidos.map((s) => `• ${s.nombre}: ${soles(s.precio)}`).join("\n")} />
             <p className="coti-nota">
-              Te respondemos por WhatsApp para confirmar los detalles de tu página.
+              Después del pago te escribimos por WhatsApp para empezar tu página.
             </p>
           </>
         )}
       </aside>
 
-      {elegidos.length > 0 && (
+      {elegidos.length > 0 && !carritoVisible && (
         <a className="coti-barra" href="#carrito">
           <span className="coti-barra-num">{elegidos.length}</span>
           Ver carrito · {soles(total)}

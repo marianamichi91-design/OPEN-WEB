@@ -3,9 +3,26 @@
 //  Para cambiar un precio, edita el número (sin "S/" ni comas).
 // ============================================================
 
-// Enlace de pago en línea (por ejemplo, un enlace de cobro de GoDaddy).
-// Si lo dejas vacío, el botón "Pagar en línea" no aparece.
-export const ENLACE_PAGO = "";
+// ------------------------------------------------------------
+//  MÉTODOS DE PAGO
+// ------------------------------------------------------------
+export const PAGOS = {
+  yape: {
+    numero: "902549823",
+    titular: "", // nombre que aparece al yapear (opcional), ej.: "Mariana P."
+    qr: "", // imagen del QR en /public, ej.: "/pagos/yape-qr.png" (opcional)
+  },
+  plin: {
+    numero: "902549823",
+    titular: "",
+    qr: "",
+  },
+  tarjeta: {
+    // Link de pago de tu pasarela (Mercado Pago, Culqi o Izipay).
+    // Mientras esté vacío, el botón pide el link de pago por WhatsApp.
+    enlace: "",
+  },
+};
 
 export const WHATSAPP_NUMERO = "51902549823";
 
