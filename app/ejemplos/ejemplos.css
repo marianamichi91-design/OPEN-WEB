@@ -967,3 +967,144 @@
   width: 34%;
   height: 34%;
 }
+
+/* Piezas para los nuevos proyectos demostrativos */
+
+.ej-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: calc(var(--radio) * 0.8);
+  background: var(--tarjeta);
+  color: var(--acento);
+  margin-bottom: 14px;
+}
+
+.ej-precio-txt {
+  margin-top: 12px;
+  color: var(--acento) !important;
+  font-weight: 700;
+  font-size: 17px !important;
+}
+
+.ej-inmueble {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ej-inmueble-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ej-inmueble-info {
+  padding: 18px 20px 20px;
+}
+
+.ej-inmueble-info .ej-precio-txt {
+  margin: 0 0 4px;
+  font-family: var(--tit);
+  font-size: 22px !important;
+}
+
+.ej-zona {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 12px;
+}
+
+.ej-specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linea);
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.ej-specs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Clínica dental: celeste limpio */
+.t-dental {
+  --fondo: #ffffff;
+  --texto: #0f2a3a;
+  --suave: #4f6b7a;
+  --acento: #1592c4;
+  --tarjeta: #eef7fb;
+  --linea: #d8eaf2;
+  --radio: 16px;
+}
+
+.t-dental .ej-arte {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.4) 0 10%, transparent 10.5%),
+    linear-gradient(150deg, #bfe6f5, #1592c4 80%);
+}
+
+/* Inmobiliaria: azul noche y dorado */
+.t-inmo {
+  --fondo: #ffffff;
+  --texto: #14161c;
+  --suave: #5b606b;
+  --acento: #a8813a;
+  --tarjeta: #f5f2ec;
+  --linea: #e7e1d6;
+  --tit: Georgia, "Times New Roman", serif;
+  --radio: 6px;
+}
+
+.t-inmo .ej-hero {
+  background: #14161c;
+  color: white;
+}
+
+.t-inmo .ej-hero p.ej-lead {
+  color: #c9c6bf;
+}
+
+.t-inmo .ej-hero .ej-kicker {
+  color: #d9b56b;
+}
+
+.t-inmo .ej-hero .ej-boton:not(.borde) {
+  background: #d9b56b;
+  color: #14161c;
+}
+
+.t-inmo .ej-arte {
+  background:
+    linear-gradient(0deg, rgba(217, 181, 107, 0.25) 0 30%, transparent 30%),
+    linear-gradient(160deg, #3a3f4b, #14161c);
+}
+
+.t-inmo .ej-chip {
+  color: #a8813a;
+}
+
+/* Veterinaria: naranja cálido */
+.t-vet {
+  --fondo: #fffaf4;
+  --texto: #2d1f12;
+  --suave: #6f5a47;
+  --acento: #e0722b;
+  --tarjeta: #fdeedf;
+  --linea: #f3dcc6;
+  --radio: 20px;
+}
+
+.t-vet .ej-arte {
+  background:
+    radial-gradient(circle at 18% 82%, rgba(255, 255, 255, 0.3) 0 16%, transparent 16.5%),
+    linear-gradient(150deg, #ffd3a8, #e0722b 80%);
+}

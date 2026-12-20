@@ -3,6 +3,8 @@ import {
   Soup, ChefHat, Citrus, Scissors, Sparkles, Flower2,
   ShoppingBasket, Carrot, Apple, Grape, Banana, Salad, Wheat, Coffee,
   MountainSnow, Plane, Luggage,
+  Smile, Stethoscope, CalendarCheck, ShieldCheck, Building2, House, KeyRound, MapPin,
+  BedDouble, Bath, Ruler, PawPrint, Dog, Cat, Heart, Bone, Syringe,
 } from "lucide-react";
 
 // Íconos de línea usados en los ejemplos (en vez de emojis, para un look uniforme y profesional).
@@ -11,6 +13,8 @@ export const ICONOS = {
   Soup, ChefHat, Citrus, Scissors, Sparkles, Flower2,
   ShoppingBasket, Carrot, Apple, Grape, Banana, Salad, Wheat, Coffee,
   MountainSnow, Plane, Luggage,
+  Smile, Stethoscope, CalendarCheck, ShieldCheck, Building2, House, KeyRound, MapPin,
+  BedDouble, Bath, Ruler, PawPrint, Dog, Cat, Heart, Bone, Syringe,
 };
 
 export function Ico({ nombre, ...props }) {

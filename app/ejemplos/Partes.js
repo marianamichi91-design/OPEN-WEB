@@ -31,9 +31,9 @@ export function PieEjemplo({ marca }) {
   return (
     <footer className="ej-pie">
       <div className="ej-in">
-        <span>© 2026 {marca} · negocio ficticio</span>
+        <span>© 2026 {marca} · proyecto demostrativo, negocio ficticio</span>
         <span>
-          Diseño de muestra por <a href="/">OPEN WEB</a>
+          Diseñado por <a href="/">OPEN WEB</a>
         </span>
       </div>
     </footer>

@@ -5,7 +5,6 @@ import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
 import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
-import { EJEMPLOS } from "./ejemplos/datos";
 import Cotizador from "./cotizador/Cotizador";
 import Portafolio from "./portafolio/Portafolio";
 
@@ -158,46 +157,6 @@ export default function Home() {
         </section>
 
         <Portafolio />
-
-        <section className="oscuro ejemplos" id="ejemplos">
-          <div className="contenedor">
-            <div className="cabeza-seccion">
-              <h2>Diseños de muestra</h2>
-              <p>
-                Ejemplos que creamos para mostrar lo que podemos hacer en distintos
-                rubros. Son negocios ficticios: entra y pruébalos como lo haría tu cliente.
-              </p>
-            </div>
-            <ul className="galeria">
-              {EJEMPLOS.map((e) => (
-                <li key={e.slug}>
-                  <a className="ejemplo" href={`/ejemplos/${e.slug}`}>
-                    <div className="ejemplo-img">
-                      <span className="etiqueta-muestra">Diseño de muestra</span>
-                      <Image
-                        src={`/ejemplos/${e.slug}.webp`}
-                        alt={`Vista de la página de ejemplo ${e.nombre}`}
-                        width={640}
-                        height={400}
-                        sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 360px"
-                      />
-                    </div>
-                    <div className="ejemplo-info">
-                      <span className="ejemplo-tipo">{e.tipo} · {e.rubro}</span>
-                      <h3>{e.nombre}</h3>
-                      <p>{e.texto}</p>
-                      <span className="ejemplo-ver">Ver ejemplo →</span>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="ejemplos-nota">
-              Estos no son clientes reales. Tu página se hace a medida, con tu marca,
-              tus productos y tus colores.
-            </p>
-          </div>
-        </section>
 
         <section className="claro precios" id="precios">
           <div className="contenedor">

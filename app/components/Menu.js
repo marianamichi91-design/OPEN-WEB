@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PROYECTOS } from "../portafolio/datos";
 
 const SERVICIOS = [
   { texto: "Páginas web", href: "/#paginas-web" },
@@ -10,8 +9,7 @@ const SERVICIOS = [
 ];
 
 const ENLACES = [
-  ...(PROYECTOS.length ? [{ texto: "Portafolio", href: "/#portafolio" }] : []),
-  { texto: "Ejemplos", href: "/#ejemplos" },
+  { texto: "Portafolio", href: "/#portafolio" },
   { texto: "Precios", href: "/#precios" },
   { texto: "Por qué elegirnos", href: "/#confianza" },
   { texto: "Cómo trabajamos", href: "/#proceso" },
@@ -19,7 +17,7 @@ const ENLACES = [
 ];
 
 // Siempre visibles en la barra de escritorio; los demás ("menu-extra") aparecen en pantallas grandes.
-const ESCRITORIO = ["/#portafolio", "/#ejemplos", "/#precios", "/#contacto"];
+const ESCRITORIO = ["/#portafolio", "/#precios", "/#contacto"];
 
 // Menú de escritorio (con "Servicios" desplegable).
 export default function Menu() {

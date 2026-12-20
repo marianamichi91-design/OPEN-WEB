@@ -23,10 +23,10 @@ export const CATEGORIAS = [
   {
     nombre: "Salud, belleza y bienestar",
     sectores: [
-      { n: 4, nombre: "Salud y bienestar", precio: 1190, modelo: "estudio-brillo" },
+      { n: 4, nombre: "Salud y bienestar", precio: 1190, modelo: "sonrie-dental" },
       { n: 13, nombre: "Deportes y gimnasios", precio: 890, modelo: "estudio-brillo" },
       { n: 2, nombre: "Belleza y estética", precio: 750, modelo: "estudio-brillo" },
-      { n: 12, nombre: "Veterinarias y mascotas", precio: 790, modelo: "estudio-brillo" },
+      { n: 12, nombre: "Veterinarias y mascotas", precio: 790, modelo: "huellitas-vet" },
     ],
   },
   {
@@ -43,7 +43,7 @@ export const CATEGORIAS = [
   {
     nombre: "Construcción, industria y agro",
     sectores: [
-      { n: 3, nombre: "Inmobiliarias y construcción", precio: 1490, modelo: "vuela-tours" },
+      { n: 3, nombre: "Inmobiliarias y construcción", precio: 1490, modelo: "altura-inmobiliaria" },
       { n: 19, nombre: "Arquitectura y diseño de interiores", precio: 1290, modelo: "rivera-asociados" },
       { n: 21, nombre: "Ferreterías y materiales de construcción", precio: 1290, modelo: "huerta-andina" },
       { n: 20, nombre: "Industria y manufactura", precio: 1790, modelo: "rivera-asociados" },

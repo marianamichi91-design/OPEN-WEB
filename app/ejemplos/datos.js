@@ -2,6 +2,27 @@
 // Todos son negocios ficticios creados como muestra del trabajo de OPEN WEB.
 export const EJEMPLOS = [
   {
+    slug: "sonrie-dental",
+    nombre: "Sonríe Dental",
+    rubro: "Clínica dental",
+    tipo: "Página web",
+    texto: "Tratamientos con precios, especialidades y reserva de citas.",
+  },
+  {
+    slug: "altura-inmobiliaria",
+    nombre: "Altura Inmobiliaria",
+    rubro: "Inmobiliaria",
+    tipo: "Página web",
+    texto: "Propiedades con precio, metraje y zona, y agenda de visitas.",
+  },
+  {
+    slug: "huellitas-vet",
+    nombre: "Huellitas Vet",
+    rubro: "Veterinaria",
+    tipo: "Página web",
+    texto: "Servicios para mascotas, horarios y citas por WhatsApp.",
+  },
+  {
     slug: "sabor-criollo",
     nombre: "Sabor Criollo",
     rubro: "Restaurante",
@@ -43,4 +64,14 @@ export const EJEMPLOS = [
     tipo: "Página web",
     texto: "Paquetes turísticos con precios, fechas y consultas rápidas.",
   },
+];
+
+// Los seis proyectos demostrativos que se muestran en el portafolio, en este orden.
+export const DEMOS_PORTAFOLIO = [
+  "sabor-criollo",
+  "sonrie-dental",
+  "altura-inmobiliaria",
+  "lua-moda",
+  "huellitas-vet",
+  "vuela-tours",
 ];

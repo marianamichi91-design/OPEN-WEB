@@ -4,10 +4,10 @@ const WHATSAPP = "https://wa.me/51902549823";
 export default function BarraEjemplo() {
   return (
     <div className="ej-barra">
-      <a href="/#ejemplos" className="ej-barra-volver">
+      <a href="/#portafolio" className="ej-barra-volver">
         ← Volver a OPEN<b>WEB</b>
       </a>
-      <span className="ej-barra-aviso">Ejemplo de diseño · negocio ficticio</span>
+      <span className="ej-barra-aviso">Proyecto demostrativo · negocio ficticio</span>
       <a href={WHATSAPP} className="ej-barra-cta">
         Quiero una así
       </a>
