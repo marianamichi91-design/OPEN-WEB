@@ -1,3 +1,4 @@
+import Logo from "./components/Logo";
 import Pie from "./components/Pie";
 import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
@@ -75,13 +76,11 @@ export default function Home() {
     <>
       <header className="cabecera">
         <div className="contenedor cabecera-in">
-          <a className="logo" href="#inicio" aria-label="OPEN WEB, ir al inicio">
-            OPEN<span>WEB</span>
-          </a>
+          <Logo href="#inicio" />
           <Menu />
           <a className="btn btn-chico btn-wsp" href={WHATSAPP}>
             <Icono d={whatsapp} size={18} />
-            WhatsApp
+            <span className="wsp-txt">WhatsApp</span>
           </a>
           <MenuMovil />
         </div>

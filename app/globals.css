@@ -155,7 +155,18 @@ h3 {
   margin-right: auto;
 }
 
-.logo span {
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo .cubo {
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(139, 61, 240, 0.45));
+}
+
+.logo-texto span {
   color: var(--violeta-claro);
 }
 
@@ -1140,5 +1151,30 @@ body.sin-scroll {
 @media (max-width: 640px) {
   .galeria {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .logo {
+    gap: 8px;
+  }
+
+  .logo .cubo {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 400px) {
+  .cabecera .btn-wsp.btn-chico {
+    padding: 10px;
+  }
+
+  .cabecera .wsp-txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

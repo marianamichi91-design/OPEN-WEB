@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 import Pie from "./Pie";
 import BotonWhatsapp from "./BotonWhatsapp";
 
@@ -6,9 +7,7 @@ export default function LegalLayout({ titulo, actualizado, children }) {
     <>
       <header className="cabecera">
         <div className="contenedor cabecera-in">
-          <a className="logo" href="/" aria-label="OPEN WEB, ir al inicio">
-            OPEN<span>WEB</span>
-          </a>
+          <Logo href="/" />
           <a className="enlace" href="/">
             Volver al inicio
           </a>

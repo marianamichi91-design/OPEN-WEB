@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 import { Icono, facebook, instagram, tiktok, x } from "./iconos";
 
 const WHATSAPP = "https://wa.me/51902549823";
@@ -16,9 +17,7 @@ export default function Pie() {
       <div className="contenedor">
         <div className="pie-grid">
           <div className="pie-marca">
-            <a className="logo" href="/#inicio" aria-label="OPEN WEB, ir al inicio">
-              OPEN<span>WEB</span>
-            </a>
+            <Logo />
             <p>Páginas web y tiendas virtuales para negocios que quieren crecer en Internet.</p>
           </div>
 
