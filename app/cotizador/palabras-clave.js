@@ -15,7 +15,7 @@ export const PALABRAS_CLAVE = {
   ],
   // Moda y confecciones
   14: [
-    "ropa", "moda", "boutique", "confecciones", "textil", "polos", "zapatos", "zapateria",
+    "tienda de ropa", "ropa", "moda", "boutique", "confecciones", "textil", "polos", "zapatos", "zapateria",
     "calzado", "carteras", "bolsos", "lenceria", "ropa de bebe", "uniformes", "costura",
     "sastreria", "gamarra", "vestidos", "accesorios de moda", "bisuteria",
   ],
@@ -62,7 +62,7 @@ export const PALABRAS_CLAVE = {
   7: [
     "empresa", "empresas", "corporativo", "corporativa", "consultoria", "consultor", "asesoria",
     "servicios", "profesional", "independiente", "freelance", "agencia", "marketing",
-    "publicidad", "imprenta", "traducciones", "pagina corporativa", "pyme", "emprendedor",
+    "publicidad", "imprenta", "traducciones", "pagina corporativa", "diseno web", "disenador web", "pyme", "emprendedor",
   ],
   // Servicios jurídicos y abogados
   16: [

@@ -45,15 +45,16 @@ export default function Cotizador() {
     return () => obs.disconnect();
   }, []);
   const [destacado, setDestacado] = useState(null);
+  const [pedido, setPedido] = useState(null); // rubro elegido en el buscador de la cabecera
+  const desdeBuscador = useRef(false);
 
   // El buscador de la cabecera avisa qué rubro eligió el cliente.
   useEffect(() => {
     const alElegir = (e) => {
       setBusqueda("");
       setCategoria(e.detail.categoria);
-      setDestacado(e.detail.n);
-      setTimeout(() => resultadosRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-      setTimeout(() => setDestacado(null), 2600);
+      setPedido({ n: e.detail.n });
+      desdeBuscador.current = true;
     };
     window.addEventListener("openweb:rubro", alElegir);
     return () => window.removeEventListener("openweb:rubro", alElegir);
@@ -61,10 +62,20 @@ export default function Cotizador() {
 
   // Al elegir una categoría, baja suavemente hasta sus rubros y precios.
   useEffect(() => {
-    if (categoria && resultadosRef.current) {
+    if (categoria && resultadosRef.current && !desdeBuscador.current) {
       resultadosRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [categoria]);
+
+  // Desde el buscador, salta de inmediato al rubro elegido y lo resalta.
+  useEffect(() => {
+    if (!pedido) return;
+    desdeBuscador.current = false;
+    document.getElementById(`rubro-${pedido.n}`)?.scrollIntoView({ behavior: "instant", block: "center" });
+    setDestacado(pedido.n);
+    const t = setTimeout(() => setDestacado(null), 2600);
+    return () => clearTimeout(t);
+  }, [pedido]);
 
   const grupos = useMemo(() => {
     const q = normal(busqueda.trim());
@@ -169,7 +180,7 @@ export default function Cotizador() {
               {c.sectores.map((s) => {
                 const dentro = carrito.includes(s.n);
                 return (
-                  <li key={s.n} className={`${dentro ? "elegido" : ""}${destacado === s.n ? " destello" : ""}`}>
+                  <li key={s.n} id={`rubro-${s.n}`} className={`${dentro ? "elegido" : ""}${destacado === s.n ? " destello" : ""}`}>
                     <button
                       type="button"
                       className="coti-fila"
