@@ -2,11 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { CATEGORIAS, PAGOS, WHATSAPP_NUMERO } from "./precios";
-import Pagos from "./Pagos";
+import { CATEGORIAS } from "./precios";
+import { Items, Total, PanelCarrito } from "./PanelCarrito";
 import { EJEMPLOS } from "../ejemplos/datos";
-import { whatsapp } from "../components/iconos";
-import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft } from "lucide-react";
+import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft, ShoppingCart, ChevronRight } from "lucide-react";
 
 const ICONO_CAT = {
   "Comercio y ventas": Store,
@@ -35,7 +34,6 @@ export default function Cotizador() {
   const [carrito, setCarrito] = useState([]); // lista de números de sector
   const resultadosRef = useRef(null);
   const carritoRef = useRef(null);
-  const listaRef = useRef(null);
   const [carritoVisible, setCarritoVisible] = useState(false);
 
   // Oculta la barra "Ver carrito" cuando el carrito ya está en pantalla.
@@ -95,26 +93,13 @@ export default function Cotizador() {
     window.dispatchEvent(new CustomEvent("openweb:carrito", { detail: carrito.length }));
   }, [carrito]);
 
-  // Al tocar el carrito de la cabecera, resalta el recuadro un momento.
-  const [resaltado, setResaltado] = useState(false);
+  // El carrito se abre en un panel: desde la cabecera, el recuadro "Tu carrito" o la barra de celular.
+  const [abierto, setAbierto] = useState(false);
+  const abrir = () => setAbierto(true);
   useEffect(() => {
-    let t;
-    const ver = () => {
-      setResaltado(true);
-      clearTimeout(t);
-      t = setTimeout(() => setResaltado(false), 1500);
-    };
-    window.addEventListener("openweb:ver-carrito", ver);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("openweb:ver-carrito", ver);
-    };
+    window.addEventListener("openweb:ver-carrito", abrir);
+    return () => window.removeEventListener("openweb:ver-carrito", abrir);
   }, []);
-
-  const elegirRubro = () => {
-    setCategoria(null);
-    listaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const elegidos = carrito.map((n) => TODOS.find((s) => s.n === n));
   const total = elegidos.reduce((t, s) => t + s.precio, 0);
@@ -125,7 +110,7 @@ export default function Cotizador() {
 
   return (
     <div className="coti">
-      <div className="coti-lista" ref={listaRef}>
+      <div className="coti-lista">
 
         {!busqueda.trim() && (
           <div className="coti-cats" role="group" aria-label="Elige la categoría de tu negocio">
@@ -249,58 +234,44 @@ export default function Cotizador() {
         ))}
       </div>
 
-      <aside className={`coti-carrito${resaltado ? " resaltado" : ""}`} id="carrito" tabIndex={-1} aria-label="Tu carrito" ref={carritoRef}>
-        <h3>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="10" cy="20" r="1.4" fill="currentColor" />
-            <circle cx="17" cy="20" r="1.4" fill="currentColor" />
-          </svg>
+      <aside className="coti-carrito" id="carrito" aria-label="Tu carrito" ref={carritoRef}>
+        <button type="button" className="coti-carrito-abrir" onClick={abrir} aria-haspopup="dialog">
+          <ShoppingCart size={22} aria-hidden="true" />
           Tu carrito
-        </h3>
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
 
         {elegidos.length === 0 ? (
           <>
             <p className="coti-carrito-vacio">
               Elige el rubro de tu negocio y aquí verás el precio de tu página web.
             </p>
-            <button type="button" className="btn coti-elegir" onClick={elegirRubro}>
-              Elegir mi rubro
-            </button>
+            <button type="button" className="btn coti-elegir" onClick={abrir}>Elegir mi rubro</button>
           </>
         ) : (
           <>
-            <ul className="coti-items">
-              {elegidos.map((s) => (
-                <li key={s.n}>
-                  <span>
-                    Página web
-                    <small>{s.nombre}</small>
-                  </span>
-                  <b>{soles(s.precio)}</b>
-                  <button type="button" onClick={() => alternar(s.n)} aria-label={`Quitar ${s.nombre}`}>
-                    ✕
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <div className="coti-total">
-              <span>Total</span>
-              <b>{soles(total)}</b>
-            </div>
-            <Pagos total={total} detalle={elegidos.map((s) => `• ${s.nombre}: ${soles(s.precio)}`).join("\n")} />
-            <p className="coti-nota">
-              Después del pago te escribimos por WhatsApp para empezar tu página.
-            </p>
+            <Items elegidos={elegidos} quitar={alternar} />
+            <Total total={total} />
+            <button type="button" className="btn coti-elegir" onClick={abrir}>Ver opciones y pagar</button>
           </>
         )}
       </aside>
 
       {elegidos.length > 0 && !carritoVisible && (
-        <a className="coti-barra" href="#carrito">
+        <button type="button" className="coti-barra" onClick={abrir}>
           <span className="coti-barra-num">{elegidos.length}</span>
           Ver carrito · {soles(total)}
-        </a>
+        </button>
+      )}
+
+      {abierto && (
+        <PanelCarrito
+          elegidos={elegidos}
+          total={total}
+          carrito={carrito}
+          alternar={alternar}
+          cerrar={() => setAbierto(false)}
+        />
       )}
     </div>
   );
