@@ -2,10 +2,40 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIAS } from "../cotizador/precios";
+import { PALABRAS_CLAVE } from "../cotizador/palabras-clave";
 
 const soles = (n) => `S/ ${n.toLocaleString("en-US")}`;
 const normal = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const TODOS = CATEGORIAS.flatMap((c) => c.sectores.map((s) => ({ ...s, cat: c.nombre })));
+const TODOS = CATEGORIAS.flatMap((c) =>
+  c.sectores.map((s) => ({
+    ...s,
+    cat: c.nombre,
+    _nombre: normal(s.nombre),
+    _cat: normal(c.nombre),
+    _claves: (PALABRAS_CLAVE[s.n] || []).map(normal),
+  }))
+);
+
+// Palabras que no ayudan a buscar ("pagina web para mi restaurante" → "restaurante").
+const VACIAS = new Set([
+  "de", "del", "la", "las", "el", "los", "un", "una", "y", "o", "para", "por", "con", "en",
+  "mi", "mis", "tu", "su", "quiero", "necesito", "busco", "tengo", "pagina", "paginas", "web",
+  "sitio", "negocio",
+]);
+
+// Puntaje: más alto si coincide con el nombre del rubro, luego con sus palabras clave.
+function puntaje(s, q, palabras) {
+  let p = 0;
+  if (s._nombre.includes(q)) p += 100;
+  if (s._claves.some((k) => k === q)) p += 80;
+  if (s._claves.some((k) => k.includes(q))) p += 40;
+  for (const w of palabras) {
+    if (s._nombre.includes(w)) p += 20;
+    else if (s._claves.some((k) => k.startsWith(w) || k.split(" ").some((x) => x.startsWith(w)))) p += 15;
+    else if (s._cat.includes(w)) p += 5;
+  }
+  return p;
+}
 
 // Buscador de la cabecera: muestra rubros con su precio y lleva a la sección de precios.
 export default function BuscadorCabecera() {
@@ -17,7 +47,13 @@ export default function BuscadorCabecera() {
   const resultados = useMemo(() => {
     const q = normal(texto.trim());
     if (!q) return [];
-    return TODOS.filter((s) => normal(s.nombre).includes(q) || normal(s.cat).includes(q)).slice(0, 8);
+    const palabras = q.split(/\s+/).filter((w) => w.length > 1 && !VACIAS.has(w));
+    if (!palabras.length && q.length < 2) return [];
+    return TODOS.map((s) => ({ s, p: puntaje(s, q, palabras) }))
+      .filter((r) => r.p > 0)
+      .sort((a, b) => b.p - a.p)
+      .slice(0, 8)
+      .map((r) => r.s);
   }, [texto]);
 
   useEffect(() => {
