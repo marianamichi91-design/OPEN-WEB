@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIAS } from "../cotizador/precios";
 import { PALABRAS_CLAVE } from "../cotizador/palabras-clave";
 
-const soles = (n) => `S/ ${n.toLocaleString("en-US")}`;
 const normal = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const TODOS = CATEGORIAS.flatMap((c) =>
   c.sectores.map((s) => ({
@@ -90,7 +89,7 @@ function parecido(s, palabras) {
   return p;
 }
 
-// Buscador de la cabecera: muestra rubros con su precio y lleva a la sección de precios.
+// Buscador de la cabecera: muestra rubros (sin precio) y lleva a la sección de precios.
 export default function BuscadorCabecera() {
   const [texto, setTexto] = useState("");
   const [abierto, setAbierto] = useState(false);
@@ -195,7 +194,6 @@ export default function BuscadorCabecera() {
                     {s.etiqueta ?? s.nombre}
                     {!s.etiqueta && <small>{s.cat}</small>}
                   </span>
-                  <b>{soles(s.precio)}</b>
                 </button>
               </li>
             ))
