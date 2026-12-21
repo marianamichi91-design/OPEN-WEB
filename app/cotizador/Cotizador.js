@@ -35,6 +35,7 @@ export default function Cotizador() {
   const [carrito, setCarrito] = useState([]); // lista de números de sector
   const resultadosRef = useRef(null);
   const carritoRef = useRef(null);
+  const listaRef = useRef(null);
   const [carritoVisible, setCarritoVisible] = useState(false);
 
   // Oculta la barra "Ver carrito" cuando el carrito ya está en pantalla.
@@ -89,6 +90,32 @@ export default function Cotizador() {
       .filter((c) => c.sectores.length);
   }, [busqueda, categoria]);
 
+  // Avisa al carrito de la cabecera cuántos rubros hay.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("openweb:carrito", { detail: carrito.length }));
+  }, [carrito]);
+
+  // Al tocar el carrito de la cabecera, resalta el recuadro un momento.
+  const [resaltado, setResaltado] = useState(false);
+  useEffect(() => {
+    let t;
+    const ver = () => {
+      setResaltado(true);
+      clearTimeout(t);
+      t = setTimeout(() => setResaltado(false), 1500);
+    };
+    window.addEventListener("openweb:ver-carrito", ver);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("openweb:ver-carrito", ver);
+    };
+  }, []);
+
+  const elegirRubro = () => {
+    setCategoria(null);
+    listaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const elegidos = carrito.map((n) => TODOS.find((s) => s.n === n));
   const total = elegidos.reduce((t, s) => t + s.precio, 0);
 
@@ -98,7 +125,7 @@ export default function Cotizador() {
 
   return (
     <div className="coti">
-      <div className="coti-lista">
+      <div className="coti-lista" ref={listaRef}>
 
         {!busqueda.trim() && (
           <div className="coti-cats" role="group" aria-label="Elige la categoría de tu negocio">
@@ -222,7 +249,7 @@ export default function Cotizador() {
         ))}
       </div>
 
-      <aside className="coti-carrito" id="carrito" aria-label="Tu carrito" ref={carritoRef}>
+      <aside className={`coti-carrito${resaltado ? " resaltado" : ""}`} id="carrito" tabIndex={-1} aria-label="Tu carrito" ref={carritoRef}>
         <h3>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -233,9 +260,14 @@ export default function Cotizador() {
         </h3>
 
         {elegidos.length === 0 ? (
-          <p className="coti-carrito-vacio">
-            Elige el rubro de tu negocio y aquí verás el precio de tu página web.
-          </p>
+          <>
+            <p className="coti-carrito-vacio">
+              Elige el rubro de tu negocio y aquí verás el precio de tu página web.
+            </p>
+            <button type="button" className="btn coti-elegir" onClick={elegirRubro}>
+              Elegir mi rubro
+            </button>
+          </>
         ) : (
           <>
             <ul className="coti-items">
