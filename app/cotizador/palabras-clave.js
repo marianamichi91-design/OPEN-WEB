@@ -12,6 +12,7 @@ export const PALABRAS_CLAVE = {
     "venta", "ventas", "vender", "catalogo", "tienda online", "tienda virtual", "ecommerce",
     "e-commerce", "libreria", "bazar", "regalos", "juguetes", "celulares", "accesorios",
     "electrodomesticos", "muebles", "perfumeria", "joyeria", "optica", "farmacia", "botica",
+    "floreria", "flores", "licoreria", "licores", "jugueteria", "relojeria", "merceria", "verduleria", "carniceria",
   ],
   // Moda y confecciones
   14: [
@@ -31,6 +32,7 @@ export const PALABRAS_CLAVE = {
     "pasteleria", "tortas", "postres", "heladeria", "bar", "juguería", "jugueria", "menu",
     "comida rapida", "delivery", "cocina", "catering", "food truck", "parrillas", "anticuchos",
     "sangucheria", "dulces", "chocolates",
+    "cocinero", "chef", "sushi", "comida vegetariana", "picanteria",
   ],
   // Salud y bienestar
   4: [
@@ -38,6 +40,7 @@ export const PALABRAS_CLAVE = {
     "psicologo", "psicologia", "nutricionista", "nutricion", "fisioterapia", "terapia",
     "laboratorio", "optometria", "pediatra", "ginecologo", "enfermeria", "centro medico",
     "bienestar", "yoga", "meditacion", "masajes", "quiropractico",
+    "hospital", "policlinico", "posta medica", "obstetra", "podologo", "podologia", "dermatologo", "cardiologo", "traumatologo", "oftalmologo", "cirujano", "ortodoncia", "enfermera", "terapeuta", "medicina",
   ],
   // Deportes y gimnasios
   13: [
@@ -127,6 +130,7 @@ export const PALABRAS_CLAVE = {
   15: [
     "fotografia", "fotografo", "fotos", "video", "videografo", "filmacion", "bodas",
     "quinceaneros", "sesion de fotos", "estudio fotografico", "drone",
+    "arte", "artista", "galeria de arte",
   ],
   // Eventos y entretenimiento
   23: [
