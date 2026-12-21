@@ -2836,3 +2836,108 @@ body {
     min-width: 0;
   }
 }
+
+/* Libro de Reclamaciones en ventana */
+
+.libro-ventana {
+  width: min(760px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.libro-ventana::backdrop {
+  background: rgba(7, 19, 41, 0.75);
+}
+
+.libro-ventana-cab {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 14px 28px;
+  background: var(--hielo);
+  border-bottom: 1px solid #d3cde9;
+}
+
+.libro-ventana-cab > svg {
+  flex: none;
+  color: var(--violeta);
+}
+
+.libro-ventana-cab h2 {
+  flex: 1;
+  margin: 0;
+}
+
+.libro-ventana-cab button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.libro-ventana-cab button:hover {
+  background: #e2ddf3;
+}
+
+.libro-ventana-cuerpo {
+  padding: 24px 28px 28px;
+}
+
+@media (max-width: 560px) {
+  .libro-ventana {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .libro-ventana-cab {
+    padding-left: 18px;
+  }
+
+  .libro-ventana-cab h2 {
+    font-size: 21px;
+  }
+
+  .libro-ventana-cuerpo {
+    padding: 18px 16px 24px;
+  }
+}
+
+@media print {
+  body:has(.libro-ventana[open]) > :not(.libro-ventana) {
+    display: none;
+  }
+
+  .libro-ventana[open] {
+    position: static;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .libro-ventana-cab {
+    position: static;
+    background: white;
+  }
+
+  .libro-ventana-cab button {
+    display: none;
+  }
+}

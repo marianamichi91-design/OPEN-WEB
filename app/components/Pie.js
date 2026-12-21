@@ -1,6 +1,7 @@
 import Logo from "./Logo";
 import { Icono, facebook, instagram, tiktok, x } from "./iconos";
-import { BookOpen, CreditCard } from "lucide-react";
+import BotonLibro from "./BotonLibro";
+import { CreditCard } from "lucide-react";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -75,10 +76,7 @@ export default function Pie() {
           </span>
         </div>
 
-        <a className="pie-libro" href="/libro-de-reclamaciones">
-          <BookOpen size={28} strokeWidth={1.8} aria-hidden="true" />
-          Libro de Reclamaciones
-        </a>
+        <BotonLibro />
 
         <nav className="pie-legal" aria-label="Información legal">
           <a href="/terminos">Términos y condiciones</a>
