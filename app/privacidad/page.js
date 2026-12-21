@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function Privacidad() {
   return (
-    <LegalLayout titulo="Política de privacidad" actualizado="19 de diciembre de 2026">
+    <LegalLayout titulo="Política de privacidad" actualizado="21 de diciembre de 2026">
       <p>
         En OPEN WEB cuidamos tus datos personales. Esta página explica qué datos recibimos, para
         qué los usamos y qué derechos tienes, de acuerdo con la Ley N.° 29733, Ley de Protección
@@ -22,9 +22,15 @@ export default function Privacidad() {
 
       <h2>Qué datos recibimos</h2>
       <p>
-        Este sitio no tiene formularios ni cuentas de usuario. Los datos que recibimos son los
-        que tú nos das cuando nos escribes por WhatsApp: tu nombre, tu número de teléfono, el
-        contenido de tus mensajes y la información que compartas sobre tu negocio.
+        Este sitio no tiene cuentas de usuario. Los datos que recibimos son los que tú nos das
+        cuando nos escribes por WhatsApp: tu nombre, tu número de teléfono, el contenido de tus
+        mensajes y la información que compartas sobre tu negocio.
+      </p>
+      <p>
+        Los formularios de registro y del Libro de Reclamaciones preparan un mensaje de WhatsApp
+        con lo que escribiste. El sitio no guarda esos datos: los recibimos solo si envías el
+        mensaje. En el Libro de Reclamaciones pedimos además tu documento de identidad, domicilio
+        y correo, para identificarte y responderte.
       </p>
 
       <h2>Para qué los usamos</h2>
@@ -32,6 +38,7 @@ export default function Privacidad() {
         <li>Responder tus consultas.</li>
         <li>Preparar cotizaciones de páginas web y tiendas virtuales.</li>
         <li>Desarrollar el proyecto, si decides contratarnos.</li>
+        <li>Atender y responder tus reclamos o quejas.</li>
       </ul>
       <p>No usamos tus datos para vender tu información a terceros.</p>
 

@@ -13,11 +13,12 @@ const ENLACES = [
   { texto: "Precios", href: "/#precios" },
   { texto: "Por qué elegirnos", href: "/#confianza" },
   { texto: "Cómo trabajamos", href: "/#proceso" },
+  { texto: "Regístrate", href: "/#registro" },
   { texto: "Contacto", href: "/#contacto" },
 ];
 
 // Siempre visibles en la barra de escritorio; los demás ("menu-extra") aparecen en pantallas grandes.
-const ESCRITORIO = ["/#portafolio", "/#precios", "/#contacto"];
+const ESCRITORIO = ["/#portafolio", "/#precios", "/#registro", "/#contacto"];
 
 // Menú de escritorio (con "Servicios" desplegable).
 export default function Menu() {

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
 import Cotizador from "./cotizador/Cotizador";
 import Portafolio from "./portafolio/Portafolio";
+import Registro from "./registro/Registro";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -38,7 +39,7 @@ const razones = [
   },
   {
     titulo: "Atención directa por WhatsApp",
-    texto: "Nos escribes y conversamos sin formularios ni vueltas.",
+    texto: "Nos escribes y conversamos directamente, sin vueltas.",
   },
   {
     titulo: "Pensada para celulares",
@@ -211,6 +212,19 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="claro" id="registro">
+          <div className="contenedor registro-in">
+            <div className="cabeza-seccion">
+              <h2>Regístrate con nosotros</h2>
+              <p>
+                Déjanos tus datos y cuéntanos qué necesitas. Te escribimos por WhatsApp para
+                empezar con tu página.
+              </p>
+            </div>
+            <Registro />
           </div>
         </section>
 

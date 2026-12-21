@@ -1,6 +1,6 @@
 import Logo from "./Logo";
 import { Icono, facebook, instagram, tiktok, x } from "./iconos";
-import { CreditCard } from "lucide-react";
+import { BookOpen, CreditCard } from "lucide-react";
 
 const WHATSAPP = "https://wa.me/51902549823";
 
@@ -37,6 +37,7 @@ export default function Pie() {
             <p className="pie-titulo">Contacto</p>
             <ul>
               <li><a href={WHATSAPP}>WhatsApp 902 549 823</a></li>
+              <li><a href="/#registro">Regístrate con nosotros</a></li>
               <li><a href="/#proceso">Cómo trabajamos</a></li>
               <li className="pie-horario">
                 <strong>Horario</strong>
@@ -73,6 +74,11 @@ export default function Pie() {
             <CreditCard size={15} aria-hidden="true" /> Tarjeta de crédito o débito
           </span>
         </div>
+
+        <a className="pie-libro" href="/libro-de-reclamaciones">
+          <BookOpen size={28} strokeWidth={1.8} aria-hidden="true" />
+          Libro de Reclamaciones
+        </a>
 
         <nav className="pie-legal" aria-label="Información legal">
           <a href="/terminos">Términos y condiciones</a>
