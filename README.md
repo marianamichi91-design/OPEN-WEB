@@ -17,7 +17,7 @@ La lista de departamentos, provincias y distritos (`app/ubicacion/ubigeo.json`) 
 
 ## Cuentas de clientes
 
-El inicio de sesión funciona solo si existen estas variables; sin ellas, `/ingresar` muestra un aviso (en Vercel o en `.env.local`):
+El inicio de sesión funciona solo si existen estas variables; sin ellas, el formulario avisa que las cuentas aún no están activas (en Vercel o en `.env.local`):
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (la clave pública; nunca la `secret` ni la `service_role`)

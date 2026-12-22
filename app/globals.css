@@ -3377,25 +3377,6 @@ body {
   display: none;
 }
 
-.legal .acceso-form .acceso-wsp {
-  justify-content: center;
-}
-
-/* Junto al enlace, el botón de WhatsApp queda solo con su ícono para dejar espacio al buscador */
-@media (min-width: 1101px) and (max-width: 1399px) {
-  .cabecera .btn-wsp.btn-chico {
-    padding: 10px;
-  }
-
-  .cabecera .wsp-txt {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
 /* Celular: se ve el ícono; el texto está en el menú */
 @media (max-width: 640px) {
   .cuenta-enlace {
@@ -3524,17 +3505,25 @@ body {
 }
 
 /* Espacio para «Inicia sesión» en la cabecera */
-.menu .menu-extra {
-  display: none;
-}
-
-@media (min-width: 1101px) and (max-width: 1279px) {
+@media (min-width: 1101px) {
   .cabecera-in {
     gap: 14px;
   }
 
   .cabecera-in .menu {
-    gap: 15px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1479px) {
+  .menu .menu-extra {
+    display: none;
+  }
+}
+
+@media (min-width: 1480px) {
+  .cabecera .contenedor {
+    width: min(1400px, 100% - 48px);
   }
 }
 

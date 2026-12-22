@@ -1,6 +1,6 @@
 // Cuentas de clientes con Supabase. Se activan al poner estas dos variables en Vercel
-// (Settings → Environment Variables) y volver a publicar. Sin ellas, /ingresar avisa que las cuentas
-// estarán disponibles pronto y no pide ningún dato.
+// (Settings → Environment Variables) y volver a publicar. Sin ellas, el formulario de /ingresar
+// se ve, pero al enviarlo avisa que las cuentas aún no están activas y no envía ningún dato.
 // La clave debe ser la pública ("publishable" o "anon"); nunca la "secret" ni la "service_role".
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const CLAVE_PUBLICA = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

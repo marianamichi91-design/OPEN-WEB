@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import CampoClave from "../cuentas/CampoClave";
-import { mensajeError, supabase } from "../cuentas/supabase";
+import { CUENTAS_ACTIVAS, mensajeError, supabase } from "../cuentas/supabase";
 
 const TEXTOS = {
   entrar: { titulo: "Inicia sesión en Open Web", boton: "Ingresar" },
@@ -24,6 +24,11 @@ export default function Acceso() {
 
   const enviar = async (e) => {
     e.preventDefault();
+    // Mientras no estén las claves de Supabase, no se envía ni se guarda nada.
+    if (!CUENTAS_ACTIVAS) {
+      setError("Las cuentas de Open Web todavía no están activas. Escríbenos por WhatsApp al 902 549 823 y te atendemos.");
+      return;
+    }
     const d = Object.fromEntries(new FormData(e.currentTarget));
     const email = d.correo.trim();
     const destino = `${window.location.origin}/cuenta`;
