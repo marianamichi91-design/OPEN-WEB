@@ -8,6 +8,7 @@ export default function sitemap() {
   const hoy = new Date();
   return [
     { url: `${URL_SITIO}/`, lastModified: hoy, changeFrequency: "weekly", priority: 1 },
+    { url: `${URL_SITIO}/ayuda`, lastModified: hoy, changeFrequency: "monthly", priority: 0.4 },
     { url: `${URL_SITIO}/libro-de-reclamaciones`, lastModified: hoy, changeFrequency: "yearly", priority: 0.3 },
     { url: `${URL_SITIO}/terminos`, lastModified: hoy, changeFrequency: "yearly", priority: 0.2 },
     { url: `${URL_SITIO}/privacidad`, lastModified: hoy, changeFrequency: "yearly", priority: 0.2 },

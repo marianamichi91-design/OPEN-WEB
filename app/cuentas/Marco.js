@@ -12,7 +12,7 @@ export default function Marco({ children }) {
         </div>
       </header>
       <main className="legal">
-        <div className="acceso">{children}</div>
+        {children}
       </main>
       <Pie />
       <BotonWhatsapp />

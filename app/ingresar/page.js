@@ -11,7 +11,9 @@ export const metadata = {
 export default function Ingresar() {
   return (
     <Marco>
-      <Acceso />
+      <div className="acceso">
+        <Acceso />
+      </div>
     </Marco>
   );
 }

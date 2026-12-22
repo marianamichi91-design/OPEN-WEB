@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BookOpen, ChevronRight, CircleUserRound, MessageCircleQuestionMark, ShoppingCart, X } from "lucide-react";
+import { BookOpen, ChevronRight, CircleUserRound, MessageCircleQuestionMark, Phone, ShoppingCart, X } from "lucide-react";
 import { CATEGORIAS } from "../cotizador/precios";
 import { useSesion } from "../cuentas/useSesion";
 
@@ -155,9 +155,13 @@ export function MenuMovil() {
                   <ShoppingCart size={26} aria-hidden="true" />
                   Mi carrito
                 </button>
-                <a href="https://wa.me/51902549823" onClick={cerrar}>
+                <a href="/ayuda">
                   <MessageCircleQuestionMark size={26} aria-hidden="true" />
-                  Ayuda por WhatsApp
+                  Centro de ayuda
+                </a>
+                <a href="tel:+51902549823">
+                  <Phone size={26} aria-hidden="true" />
+                  <span>Venta telefónica <small>902 549 823</small></span>
                 </a>
                 <a href="/libro-de-reclamaciones">
                   <BookOpen size={26} aria-hidden="true" />

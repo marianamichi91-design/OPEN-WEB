@@ -39,6 +39,8 @@ export default function Pie() {
             <p className="pie-titulo">Contacto</p>
             <ul>
               <li><a href={WHATSAPP}>WhatsApp 902 549 823</a></li>
+              <li><a href="tel:+51902549823">Venta telefónica 902 549 823</a></li>
+              <li><a href="/ayuda">Centro de ayuda</a></li>
               <li><a href="/#registro">Regístrate con nosotros</a></li>
               <li><a href="/#proceso">Cómo trabajamos</a></li>
               <li className="pie-horario">

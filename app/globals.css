@@ -3617,3 +3617,85 @@ body {
   font-weight: 700;
   font-size: 16px;
 }
+
+.menu-panel-accesos small {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 15px;
+}
+
+/* Centro de ayuda */
+
+.ayuda {
+  width: min(720px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.ayuda-canales {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.legal .ayuda-canales a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 80px;
+  padding: 14px 18px;
+  border: 1px solid #ded9ee;
+  border-radius: 14px;
+  background: white;
+  color: var(--tinta);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.legal .ayuda-canales a:hover {
+  border-color: var(--violeta);
+}
+
+.ayuda-canales svg {
+  flex-shrink: 0;
+  color: var(--violeta);
+}
+
+.ayuda-canales small {
+  display: block;
+  margin-top: 2px;
+  color: var(--tinta-suave);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.ayuda details {
+  border-bottom: 1px solid #d5cee9;
+}
+
+.ayuda summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 0;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ayuda summary::-webkit-details-marker {
+  display: none;
+}
+
+.ayuda summary svg {
+  flex-shrink: 0;
+  color: var(--violeta);
+  transition: transform 0.15s ease;
+}
+
+.ayuda details[open] summary svg {
+  transform: rotate(90deg);
+}
