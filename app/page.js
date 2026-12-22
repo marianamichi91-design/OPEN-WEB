@@ -1,4 +1,5 @@
 import Logo from "./components/Logo";
+import EnlaceCuenta from "./cuentas/EnlaceCuenta";
 import BotonCarrito from "./components/BotonCarrito";
 import BuscadorCabecera from "./components/BuscadorCabecera";
 import Pie from "./components/Pie";
@@ -84,6 +85,7 @@ export default function Home() {
           <Logo href="#inicio" />
           <BuscadorCabecera />
           <Menu />
+          <EnlaceCuenta />
           <BotonCarrito />
           <a className="btn btn-chico btn-wsp" href={WHATSAPP}>
             <Icono d={whatsapp} size={18} />

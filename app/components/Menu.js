@@ -124,6 +124,7 @@ export function MenuMovil() {
       <div id="menu-movil" className={`panel-movil${abierto ? " abierto" : ""}`} hidden={!abierto}>
         <nav className="contenedor" aria-label="Principal (celular)">
           <a href="/#inicio" onClick={cerrar}>Inicio</a>
+          <a href="/ingresar" onClick={cerrar}>Inicia sesión</a>
           <p className="panel-titulo">Servicios</p>
           {SERVICIOS.map((s) => (
             <a key={s.href} href={s.href} onClick={cerrar} className="panel-sub">

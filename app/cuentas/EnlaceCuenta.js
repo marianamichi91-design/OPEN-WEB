@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { UserRound } from "lucide-react";
 import { CUENTAS_ACTIVAS, supabase } from "./supabase";
 
-// "Inicia sesión" o "Mi cuenta", según si el cliente ya entró.
+// Enlace de la cabecera, junto al carrito: "Inicia sesión" o "Mi cuenta", según si el cliente ya entró.
 export default function EnlaceCuenta() {
   const [dentro, setDentro] = useState(false);
 
@@ -16,12 +16,10 @@ export default function EnlaceCuenta() {
       .catch(() => {});
   }, []);
 
-  if (!CUENTAS_ACTIVAS) return null;
-
   return (
     <a className="cuenta-enlace" href={dentro ? "/cuenta" : "/ingresar"}>
-      <UserRound size={19} aria-hidden="true" />
-      {dentro ? "Mi cuenta" : "Inicia sesión"}
+      <UserRound size={22} aria-hidden="true" />
+      <span>{dentro ? "Mi cuenta" : "Inicia sesión"}</span>
     </a>
   );
 }
