@@ -1,6 +1,7 @@
 import Logo from "./Logo";
 import { Icono, facebook, instagram, tiktok, x } from "./iconos";
 import BotonLibro from "./BotonLibro";
+import { EMPRESA } from "../datos-empresa";
 import { CreditCard } from "lucide-react";
 
 const WHATSAPP = "https://wa.me/51902549823";
@@ -85,7 +86,12 @@ export default function Pie() {
           <a href="/datos-personales">Datos personales</a>
         </nav>
 
-        <div className="pie-base">© 2026 OPEN WEB. Todos los derechos reservados.</div>
+        <div className="pie-base">
+          <p>
+            {EMPRESA.nombre} · Titular: {EMPRESA.titular} · RUC {EMPRESA.ruc}
+          </p>
+          <p>© 2026 OPEN WEB. Todos los derechos reservados.</p>
+        </div>
       </div>
     </footer>
   );

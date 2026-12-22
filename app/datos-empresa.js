@@ -1,10 +1,11 @@
 // ------------------------------------------------------------
-//  DATOS LEGALES DEL NEGOCIO (salen en el Libro de Reclamaciones)
+//  DATOS LEGALES DEL NEGOCIO (salen en el pie y en el Libro de Reclamaciones)
 //  Complétalos: la hoja de reclamación debe identificar al proveedor.
 // ------------------------------------------------------------
 export const EMPRESA = {
   nombre: "OPEN WEB",
-  razonSocial: "", // ej.: nombre completo de la persona con negocio o de la empresa
+  titular: "Mariana Sulbaran", // nombre corto, para el pie de página
+  titularCompleto: "Mariana Lisneth Sulbaran", // como figura en SUNAT, para el Libro de Reclamaciones
   ruc: "15616336549",
   direccion: "Lima, Perú", // falta: calle, número y distrito
 };

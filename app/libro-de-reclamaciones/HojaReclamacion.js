@@ -8,7 +8,7 @@ import { Icono, whatsapp } from "../components/iconos";
 
 const PROVEEDOR = [
   ["Proveedor", EMPRESA.nombre],
-  ["Razón social", EMPRESA.razonSocial],
+  ["Titular", EMPRESA.titularCompleto],
   ["RUC", EMPRESA.ruc],
   ["Dirección", EMPRESA.direccion],
 ].filter(([, v]) => v);
