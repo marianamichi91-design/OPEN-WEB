@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { BookOpen, ChevronRight, CircleUserRound, MessageCircleQuestionMark, ShoppingCart, X } from "lucide-react";
+import { CATEGORIAS } from "../cotizador/precios";
+import { useSesion } from "../cuentas/useSesion";
 
 const SERVICIOS = [
   { texto: "Páginas web", href: "/#paginas-web" },
@@ -85,62 +89,118 @@ export default function Menu() {
   );
 }
 
-// Menú de celular: botón de tres rayas que abre un panel debajo de la cabecera.
+// Menú de celular y tablet: botón de tres rayas que abre un panel lateral.
 export function MenuMovil() {
   const [abierto, setAbierto] = useState(false);
+  const dentro = useSesion();
+  const panel = useRef(null);
 
   useEffect(() => {
     if (!abierto) return;
-    const esc = (e) => e.key === "Escape" && setAbierto(false);
+    panel.current?.showModal();
     const ancho = window.matchMedia("(min-width: 1101px)");
-    const cerrarSiEscritorio = () => ancho.matches && setAbierto(false);
-    document.addEventListener("keydown", esc);
+    const cerrarSiEscritorio = () => ancho.matches && panel.current?.close();
     ancho.addEventListener("change", cerrarSiEscritorio);
     document.body.classList.add("sin-scroll");
     return () => {
-      document.removeEventListener("keydown", esc);
       ancho.removeEventListener("change", cerrarSiEscritorio);
       document.body.classList.remove("sin-scroll");
     };
   }, [abierto]);
 
-  const cerrar = () => setAbierto(false);
+  const cerrar = () => panel.current?.close();
+  const avisar = (evento) => {
+    cerrar();
+    window.dispatchEvent(evento);
+  };
 
   return (
     <>
       <button
         type="button"
-        className={`hamburguesa${abierto ? " activa" : ""}`}
-        aria-expanded={abierto}
-        aria-controls="menu-movil"
-        aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-        onClick={() => setAbierto((v) => !v)}
+        className="hamburguesa"
+        aria-haspopup="dialog"
+        aria-label="Abrir menú"
+        onClick={() => setAbierto(true)}
       >
         <span />
         <span />
         <span />
       </button>
 
-      <div id="menu-movil" className={`panel-movil${abierto ? " abierto" : ""}`} hidden={!abierto}>
-        <nav className="contenedor" aria-label="Principal (celular)">
-          <a href="/#inicio" onClick={cerrar}>Inicio</a>
-          <a href="/ingresar" onClick={cerrar}>Inicia sesión</a>
-          <p className="panel-titulo">Servicios</p>
-          {SERVICIOS.map((s) => (
-            <a key={s.href} href={s.href} onClick={cerrar} className="panel-sub">
-              {s.texto}
-            </a>
-          ))}
-          {ENLACES.map((e) => (
-            <a key={e.href} href={e.href} onClick={cerrar}>
-              {e.texto}
-            </a>
-          ))}
-          <a className="btn btn-wsp panel-cta" href="https://wa.me/51902549823" onClick={cerrar}>
-            Escríbenos por WhatsApp
-          </a>
-        </nav>
-      </div>
+      {abierto &&
+        createPortal(
+          <dialog
+            ref={panel}
+            className="menu-panel"
+            aria-labelledby="menu-panel-tit"
+            onClose={() => setAbierto(false)}
+            // Un toque fuera del panel lo cierra.
+            onClick={(e) => e.target === panel.current && cerrar()}
+          >
+            <div className="menu-panel-cab">
+              <h2 id="menu-panel-tit">¡Hola!</h2>
+              <button type="button" aria-label="Cerrar menú" onClick={cerrar}>
+                <X size={24} aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav aria-label="Principal (celular)">
+              <div className="menu-panel-accesos">
+                <a href={dentro ? "/cuenta" : "/ingresar"}>
+                  <CircleUserRound size={26} aria-hidden="true" />
+                  Mi cuenta
+                </a>
+                <button type="button" onClick={() => avisar(new Event("openweb:ver-carrito"))}>
+                  <ShoppingCart size={26} aria-hidden="true" />
+                  Mi carrito
+                </button>
+                <a href="https://wa.me/51902549823" onClick={cerrar}>
+                  <MessageCircleQuestionMark size={26} aria-hidden="true" />
+                  Ayuda por WhatsApp
+                </a>
+                <a href="/libro-de-reclamaciones">
+                  <BookOpen size={26} aria-hidden="true" />
+                  Libro de Reclamaciones
+                </a>
+              </div>
+
+              <a href="/#inicio" onClick={cerrar}>Inicio</a>
+              <details name="menu-panel">
+                <summary>
+                  Servicios <ChevronRight size={20} aria-hidden="true" />
+                </summary>
+                {SERVICIOS.map((s) => (
+                  <a key={s.href} href={s.href} onClick={cerrar}>{s.texto}</a>
+                ))}
+              </details>
+              {ENLACES.map((e) => (
+                <a key={e.href} href={e.href} onClick={cerrar}>{e.texto}</a>
+              ))}
+
+              <p>Precios por rubro</p>
+              {CATEGORIAS.map((c) => (
+                <details key={c.nombre} name="menu-panel">
+                  <summary>
+                    {c.nombre} <ChevronRight size={20} aria-hidden="true" />
+                  </summary>
+                  {c.sectores.map((s) => (
+                    <button
+                      key={s.n}
+                      type="button"
+                      onClick={() =>
+                        avisar(new CustomEvent("openweb:rubro", { detail: { categoria: c.nombre, n: s.n } }))
+                      }
+                    >
+                      {s.nombre}
+                    </button>
+                  ))}
+                </details>
+              ))}
+            </nav>
+          </dialog>,
+          document.body
+        )}
     </>
   );
 }
