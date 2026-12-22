@@ -1,4 +1,5 @@
 import LegalLayout from "../components/LegalLayout";
+import { CUENTAS_ACTIVAS } from "../cuentas/supabase";
 
 export const metadata = {
   title: "Política de cookies | OPEN WEB",
@@ -18,6 +19,13 @@ export default function Cookies() {
         Este sitio no usa cookies de analítica, de publicidad ni de seguimiento. No te pedimos
         aceptar cookies porque no las usamos para esos fines.
       </p>
+
+      {CUENTAS_ACTIVAS && (
+        <p>
+          Si inicias sesión, tu navegador guarda los datos necesarios para mantenerla abierta. Se
+          borran cuando cierras sesión.
+        </p>
+      )}
 
       <h2>Datos técnicos de acceso</h2>
       <p>

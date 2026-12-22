@@ -1,4 +1,5 @@
 import LegalLayout from "../components/LegalLayout";
+import { CUENTAS_ACTIVAS } from "../cuentas/supabase";
 
 export const metadata = {
   title: "Política de privacidad | OPEN WEB",
@@ -7,7 +8,7 @@ export const metadata = {
 
 export default function Privacidad() {
   return (
-    <LegalLayout titulo="Política de privacidad" actualizado="21 de diciembre de 2026">
+    <LegalLayout titulo="Política de privacidad" actualizado={CUENTAS_ACTIVAS ? "22 de diciembre de 2026" : "21 de diciembre de 2026"}>
       <p>
         En OPEN WEB cuidamos tus datos personales. Esta página explica qué datos recibimos, para
         qué los usamos y qué derechos tienes, de acuerdo con la Ley N.° 29733, Ley de Protección
@@ -22,8 +23,10 @@ export default function Privacidad() {
 
       <h2>Qué datos recibimos</h2>
       <p>
-        Este sitio no tiene cuentas de usuario. Los datos que recibimos son los que tú nos das
-        cuando nos escribes por WhatsApp: tu nombre, tu número de teléfono, el contenido de tus
+        {CUENTAS_ACTIVAS
+          ? "Puedes usar este sitio sin crear una cuenta. En ese caso, los datos que recibimos son los que tú nos das cuando"
+          : "Este sitio no tiene cuentas de usuario. Los datos que recibimos son los que tú nos das cuando"}{" "}
+        nos escribes por WhatsApp: tu nombre, tu número de teléfono, el contenido de tus
         mensajes y la información que compartas sobre tu negocio.
       </p>
       <p>
@@ -33,8 +36,18 @@ export default function Privacidad() {
         y correo, para identificarte y responderte.
       </p>
 
+      {CUENTAS_ACTIVAS && (
+        <p>
+          Si creas una cuenta, guardamos tu nombre, tu correo y los datos técnicos de tus accesos.
+          Tu contraseña se guarda cifrada y nosotros no podemos verla. Usamos Supabase para
+          administrar las cuentas, y sus servidores pueden estar fuera del Perú. Para eliminar tu
+          cuenta, escríbenos por WhatsApp.
+        </p>
+      )}
+
       <h2>Para qué los usamos</h2>
       <ul>
+        {CUENTAS_ACTIVAS && <li>Crear tu cuenta y permitirte entrar en ella.</li>}
         <li>Responder tus consultas.</li>
         <li>Preparar cotizaciones de páginas web y tiendas virtuales.</li>
         <li>Desarrollar el proyecto, si decides contratarnos.</li>
@@ -45,7 +58,7 @@ export default function Privacidad() {
       <h2>Con quién los compartimos</h2>
       <p>
         Solo usamos los servicios necesarios para atenderte, como WhatsApp, que pertenece a
-        Meta y tiene su propia política de privacidad. Podemos compartir datos si una autoridad
+        Meta y tiene su propia política de privacidad{CUENTAS_ACTIVAS && ", y Supabase, para las cuentas"}. Podemos compartir datos si una autoridad
         competente lo exige por ley.
       </p>
 

@@ -14,3 +14,12 @@ Abre http://localhost:3000. El contenido está en `app/page.js` y los estilos en
 
 La lista de departamentos, provincias y distritos (`app/ubicacion/ubigeo.json`) viene del paquete
 [peru-ubigeo](https://www.npmjs.com/package/peru-ubigeo) (licencia MIT, © 2019 Lord Dicus).
+
+## Cuentas de clientes
+
+"Inicia sesión" aparece solo si existen estas variables (en Vercel o en `.env.local`):
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (la clave pública; nunca la `secret` ni la `service_role`)
+
+En Supabase, Authentication → URL Configuration, agrega la dirección del sitio y `/cuenta` como redirección.

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { MapPin, X } from "lucide-react";
+import EnlaceCuenta from "../cuentas/EnlaceCuenta";
 import { guardarUbicacion, useUbicacion } from "./ubicacion";
 
 function Lista({ nombre, vacio, opciones, valor, elegir }) {
@@ -59,6 +60,7 @@ export default function BarraUbicacion() {
           <span>{ubicacion || "Ingresa tu ubicación"}</span>
           {ubicacion && <small>Cambiar</small>}
         </button>
+        <EnlaceCuenta />
       </div>
 
       <dialog
