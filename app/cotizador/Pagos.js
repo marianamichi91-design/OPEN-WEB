@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { CreditCard, Smartphone, Copy, Check, ShieldCheck } from "lucide-react";
+import { useUbicacion } from "../ubicacion/ubicacion";
 import { PAGOS, WHATSAPP_NUMERO } from "./precios";
 
 const soles = (n) => `S/ ${n.toLocaleString("en-US")}`;
@@ -20,7 +21,10 @@ export default function Pagos({ total, detalle }) {
   const [metodo, setMetodo] = useState("yape");
   const [copiado, setCopiado] = useState(false);
 
-  const pedido = `Hola OPEN WEB, este es mi pedido:\n${detalle}\nTotal: ${soles(total)}`;
+  const ubicacion = useUbicacion();
+  const pedido =
+    `Hola OPEN WEB, este es mi pedido:\n${detalle}\nTotal: ${soles(total)}` +
+    (ubicacion ? `\nUbicación: ${ubicacion}` : "");
 
   const copiar = async (numero) => {
     try {

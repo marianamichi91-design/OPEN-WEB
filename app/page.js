@@ -6,6 +6,7 @@ import Menu, { MenuMovil } from "./components/Menu";
 import BotonWhatsapp from "./components/BotonWhatsapp";
 import Image from "next/image";
 import { Icono, whatsapp } from "./components/iconos";
+import BarraUbicacion from "./ubicacion/BarraUbicacion";
 import Cotizador from "./cotizador/Cotizador";
 import Portafolio from "./portafolio/Portafolio";
 import Registro from "./registro/Registro";
@@ -91,6 +92,8 @@ export default function Home() {
           <MenuMovil />
         </div>
       </header>
+
+      <BarraUbicacion />
 
       <main>
         <section className="portada" id="inicio">
