@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Cookies() {
   return (
-    <LegalLayout titulo="Política de cookies" actualizado="19 de diciembre de 2026">
+    <LegalLayout titulo="Política de cookies" actualizado={CUENTAS_ACTIVAS ? "25 de diciembre de 2026" : "19 de diciembre de 2026"}>
       <p>
         Las cookies son pequeños archivos que algunos sitios guardan en tu navegador para
         recordar información. Aquí te explicamos qué pasa con ellas en el sitio de OPEN WEB.
@@ -23,7 +23,8 @@ export default function Cookies() {
       {CUENTAS_ACTIVAS && (
         <p>
           Si inicias sesión, tu navegador guarda los datos necesarios para mantenerla abierta. Se
-          borran cuando cierras sesión.
+          borran cuando cierras sesión. Si vas a iniciar sesión desde el carrito, también guarda los
+          rubros que elegiste hasta que vuelves.
         </p>
       )}
 

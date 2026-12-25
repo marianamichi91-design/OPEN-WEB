@@ -23,3 +23,21 @@ El inicio de sesión funciona solo si existen estas variables; sin ellas, el for
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (la clave pública; nunca la `secret` ni la `service_role`)
 
 En Supabase, Authentication → URL Configuration, agrega la dirección del sitio y `/cuenta` como redirección.
+
+### Pedidos y panel
+
+1. En Supabase, SQL Editor, ejecuta `supabase/esquema.sql`. Crea las tablas y los permisos.
+2. Crea tu cuenta en `/ingresar`, confírmala y ejecuta `supabase/hacer-administradora.sql` con tu correo.
+3. Inicia sesión: entrarás a `/panel`. Los clientes entran a `/cuenta` y solo ven sus pedidos.
+
+Un pedido se guarda cuando un cliente con sesión abierta lo envía desde el carrito. Sin sesión, llega solo por WhatsApp.
+
+### Si el registro muestra un código
+
+- `sin_respuesta`: `NEXT_PUBLIC_SUPABASE_URL` está mal (debe ser `https://xxxx.supabase.co`), o el proyecto está pausado o fue eliminado.
+- `401`: `NEXT_PUBLIC_SUPABASE_ANON_KEY` no corresponde a ese proyecto.
+- `signup_disabled` o `email_provider_disabled`: activa los registros y el correo en Authentication → Sign In / Providers.
+- `500` o `unexpected_failure`: Supabase no pudo enviar el correo o guardar la cuenta; revisa Authentication → Logs.
+- `email_address_not_authorized`: el correo de prueba de Supabase solo escribe a tu equipo; configura un SMTP propio.
+
+Después de cambiar una variable en Vercel hay que volver a publicar.

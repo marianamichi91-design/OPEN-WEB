@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { CATEGORIAS } from "./precios";
+import { recuperarCarrito } from "../cuentas/pedidos";
 import { Items, Total, PanelCarrito } from "./PanelCarrito";
 import { EJEMPLOS } from "../ejemplos/datos";
 import { Store, HeartPulse, Briefcase, HardHat, Plane, GraduationCap, Truck, ArrowLeft, ShoppingCart, ChevronRight } from "lucide-react";
@@ -99,6 +100,14 @@ export default function Cotizador() {
   useEffect(() => {
     window.addEventListener("openweb:ver-carrito", abrir);
     return () => window.removeEventListener("openweb:ver-carrito", abrir);
+  }, []);
+
+  // Si el cliente fue a iniciar sesión desde el carrito, al volver lo encuentra abierto.
+  useEffect(() => {
+    const guardado = recuperarCarrito();
+    if (!guardado.length) return;
+    setCarrito(guardado);
+    setAbierto(true);
   }, []);
 
   const elegidos = carrito.map((n) => TODOS.find((s) => s.n === n));

@@ -111,7 +111,7 @@ export function PanelCarrito({ elegidos, total, carrito, alternar, cerrar }) {
           {!vacio && (
             <>
               <Total total={total} />
-              <Pagos total={total} detalle={elegidos.map((s) => `• ${s.nombre}: ${soles(s.precio)}`).join("\n")} />
+              <Pagos total={total} rubros={carrito} detalle={elegidos.map((s) => `• ${s.nombre}: ${soles(s.precio)}`).join("\n")} />
               <p className="coti-nota">Después del pago te escribimos por WhatsApp para empezar tu página.</p>
             </>
           )}

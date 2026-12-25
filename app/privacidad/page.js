@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Privacidad() {
   return (
-    <LegalLayout titulo="Política de privacidad" actualizado={CUENTAS_ACTIVAS ? "22 de diciembre de 2026" : "21 de diciembre de 2026"}>
+    <LegalLayout titulo="Política de privacidad" actualizado={CUENTAS_ACTIVAS ? "25 de diciembre de 2026" : "21 de diciembre de 2026"}>
       <p>
         En OPEN WEB cuidamos tus datos personales. Esta página explica qué datos recibimos, para
         qué los usamos y qué derechos tienes, de acuerdo con la Ley N.° 29733, Ley de Protección
@@ -39,6 +39,8 @@ export default function Privacidad() {
       {CUENTAS_ACTIVAS && (
         <p>
           Si creas una cuenta, guardamos tu nombre, tu correo y los datos técnicos de tus accesos.
+          También guardamos los pedidos que envías con tu sesión abierta y, si los completas, tu celular
+          y los datos de tu negocio.
           Tu contraseña se guarda cifrada y nosotros no podemos verla. Usamos Supabase para
           administrar las cuentas, y sus servidores pueden estar fuera del Perú. Para eliminar tu
           cuenta, escríbenos por WhatsApp.
@@ -47,7 +49,7 @@ export default function Privacidad() {
 
       <h2>Para qué los usamos</h2>
       <ul>
-        {CUENTAS_ACTIVAS && <li>Crear tu cuenta y permitirte entrar en ella.</li>}
+        {CUENTAS_ACTIVAS && <li>Crear tu cuenta, permitirte entrar en ella y mostrarte el avance de tus pedidos.</li>}
         <li>Responder tus consultas.</li>
         <li>Preparar cotizaciones de páginas web y tiendas virtuales.</li>
         <li>Desarrollar el proyecto, si decides contratarnos.</li>

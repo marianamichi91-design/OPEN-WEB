@@ -4,6 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import { CreditCard, Smartphone, Copy, Check, ShieldCheck } from "lucide-react";
 import { useUbicacion } from "../ubicacion/ubicacion";
+import { CUENTAS_ACTIVAS } from "../cuentas/supabase";
+import { apartarCarrito, numero as numeroPedido, registrarPedido } from "../cuentas/pedidos";
+import { useSesion } from "../cuentas/useSesion";
 import { PAGOS, WHATSAPP_NUMERO } from "./precios";
 
 const soles = (n) => `S/ ${n.toLocaleString("en-US")}`;
@@ -17,7 +20,7 @@ const METODOS = [
 ];
 
 // Elección del método de pago dentro del carrito.
-export default function Pagos({ total, detalle }) {
+export default function Pagos({ total, detalle, rubros }) {
   const [metodo, setMetodo] = useState("yape");
   const [copiado, setCopiado] = useState(false);
 
@@ -34,6 +37,15 @@ export default function Pagos({ total, detalle }) {
     } catch {
       /* si el navegador no permite copiar, el número igual se ve en pantalla */
     }
+  };
+
+  // WhatsApp se abre como siempre; si el cliente tiene sesión, el pedido queda además en su cuenta y en el panel.
+  const dentro = useSesion();
+  const [guardado, setGuardado] = useState(null); // número de pedido, o "error"
+  const guardar = (elegido) => () => {
+    registrarPedido({ rubros, total, metodo: elegido, ubicacion })
+      .then((id) => id && setGuardado(id))
+      .catch(() => setGuardado("error"));
   };
 
   const billetera = PAGOS[metodo];
@@ -85,6 +97,7 @@ export default function Pagos({ total, detalle }) {
             href={wsp(`${pedido}\n\nYa pagué con ${metodo === "yape" ? "Yape" : "Plin"}. Te envío el comprobante.`)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={guardar(metodo)}
           >
             Ya pagué: enviar comprobante
           </a>
@@ -99,7 +112,7 @@ export default function Pagos({ total, detalle }) {
           {PAGOS.tarjeta.enlace ? (
             <>
               <p className="pagos-texto">Te llevamos a una página de pago segura de nuestra pasarela.</p>
-              <a className="btn pagos-cta" href={PAGOS.tarjeta.enlace} target="_blank" rel="noopener noreferrer">
+              <a className="btn pagos-cta" href={PAGOS.tarjeta.enlace} target="_blank" rel="noopener noreferrer" onClick={guardar("tarjeta")}>
                 <CreditCard size={18} aria-hidden="true" /> Pagar con tarjeta
               </a>
             </>
@@ -113,6 +126,7 @@ export default function Pagos({ total, detalle }) {
                 href={wsp(`${pedido}\n\nQuiero pagar con tarjeta. Por favor, envíenme el link de pago.`)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={guardar("tarjeta")}
               >
                 <CreditCard size={18} aria-hidden="true" /> Pedir link de pago con tarjeta
               </a>
@@ -124,9 +138,23 @@ export default function Pagos({ total, detalle }) {
         </div>
       )}
 
-      <a className="pagos-solo-pedido" href={wsp(pedido)} target="_blank" rel="noopener noreferrer">
+      <a className="pagos-solo-pedido" href={wsp(pedido)} target="_blank" rel="noopener noreferrer" onClick={guardar("por_definir")}>
         ¿Tienes dudas? Envía tu pedido por WhatsApp sin pagar todavía
       </a>
+
+      {CUENTAS_ACTIVAS && !dentro && (
+        <p className="pagos-cuenta">
+          <a href="/ingresar" onClick={() => apartarCarrito(rubros)}>Inicia sesión</a> antes de enviar tu pedido y sigue su avance desde tu cuenta.
+        </p>
+      )}
+      <p className="pagos-cuenta" role="status">
+        {guardado === "error" && "No pudimos guardar el pedido en tu cuenta. Envíalo por WhatsApp y lo atendemos igual."}
+        {guardado && guardado !== "error" && (
+          <>
+            Tu pedido {numeroPedido(guardado)} quedó registrado. <a href="/cuenta#pedidos">Ver mis pedidos</a>
+          </>
+        )}
+      </p>
     </div>
   );
 }
