@@ -3,12 +3,20 @@
 import { useState } from "react";
 import CampoClave from "../cuentas/CampoClave";
 import { CUENTAS_ACTIVAS, mensajeError, supabase } from "../cuentas/supabase";
+import { hayCarritoApartado, llamar } from "../cuentas/pedidos";
 
 const TEXTOS = {
   entrar: { titulo: "Inicia sesión en Open Web", boton: "Ingresar" },
   crear: { titulo: "Crea tu cuenta Open Web", boton: "Crear cuenta" },
   recuperar: { titulo: "Recupera tu contraseña", boton: "Enviar enlace" },
 };
+
+// Tras entrar: el carrito que dejó pendiente, el panel (administradora) o su cuenta.
+async function continuar() {
+  if (hayCarritoApartado()) return window.location.assign("/#carrito");
+  const admin = await llamar("es_admin").catch(() => false);
+  window.location.assign(admin ? "/panel" : "/cuenta");
+}
 
 export default function Acceso() {
   const [modo, setModo] = useState("entrar");
@@ -40,7 +48,7 @@ export default function Acceso() {
       if (modo === "entrar") {
         const { error } = await auth.signInWithPassword({ email, password: d.clave });
         if (error) throw error;
-        window.location.assign("/cuenta");
+        await continuar();
         return;
       }
       if (modo === "crear") {
@@ -51,7 +59,7 @@ export default function Acceso() {
         });
         if (error) throw error;
         if (data.session) {
-          window.location.assign("/cuenta");
+          await continuar();
           return;
         }
         setAviso("Te enviamos un correo. Abre el enlace para confirmar tu cuenta. Si ya tenías una, inicia sesión.");

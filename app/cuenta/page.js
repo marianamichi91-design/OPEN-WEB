@@ -13,9 +13,7 @@ export default function PaginaCuenta() {
   if (!CUENTAS_ACTIVAS) notFound();
   return (
     <Marco>
-      <div className="acceso">
-        <Cuenta />
-      </div>
+      <Cuenta />
     </Marco>
   );
 }
