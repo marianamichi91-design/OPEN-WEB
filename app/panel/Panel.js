@@ -94,7 +94,7 @@ function Responder({ reclamo: r, alGuardar }) {
       {!r.aviso_titular && <p className="acceso-error">El aviso de esta hoja no llegó a tu correo.</p>}
       {!r.copia_cliente && <p className="acceso-error">La copia no se envió al cliente. Reenvíasela a {r.correo}.</p>}
       <label className="campo">
-        <span>{r.respondido ? "Enviar otra respuesta" : "Tu respuesta"}</span>
+        <span>{r.fecha_respuesta ? "Enviar otra respuesta" : "Tu respuesta"}</span>
         <textarea name="respuesta" rows={5} required maxLength={2800} />
       </label>
       <label className="campo">
@@ -130,7 +130,7 @@ export default function Panel() {
       }
     };
     setPedidos(await traer("pedidos", "*, historial(*)"));
-    setReclamos(await traer("reclamos", COLUMNAS));
+    setReclamos(await traer("reclamaciones", COLUMNAS));
     setClientes(await llamar("listar_clientes"));
   }, []);
 
@@ -154,7 +154,7 @@ export default function Panel() {
     const [titulo, texto, enlace, boton] = {
       "sin-sesion": ["Inicia sesión", "Entra con tu cuenta de administradora para ver el panel.", "/ingresar", "Ir a iniciar sesión"],
       "sin-permiso": ["No tienes acceso", "Esta cuenta no es de administradora.", "/cuenta", "Ir a mi cuenta"],
-      error: ["No pudimos abrir el panel", "Falta preparar la base de datos (supabase/esquema.sql y supabase/reclamos.sql) o no hay conexión.", "/panel", "Volver a intentar"],
+      error: ["No pudimos abrir el panel", "Falta preparar la base de datos (supabase/esquema.sql y supabase/reclamaciones.sql) o no hay conexión.", "/panel", "Volver a intentar"],
     }[acceso];
     return (
       <div className="acceso">
@@ -172,8 +172,8 @@ export default function Panel() {
   const vistos = pedidos.filter(
     (p) => (!filtro || p.estado === filtro) && coincide(numero(p.id), p.nombre, p.correo, p.celular, p.negocio)
   );
-  const hojas = reclamos.filter((r) => coincide(r.codigo, r.nombre, r.correo, r.telefono, r.num_doc));
-  const pendientes = reclamos.filter((r) => !r.respondido).length;
+  const hojas = reclamos.filter((r) => coincide(r.codigo, r.nombres, r.correo, r.telefono, r.numero_documento));
+  const pendientes = reclamos.filter((r) => !r.fecha_respuesta).length;
   const gente = clientes.filter((c) => coincide(c.nombre, c.correo, c.celular, c.negocio));
 
   return (

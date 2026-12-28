@@ -72,11 +72,11 @@ export default function HojaReclamacion() {
             <div className="form-grid">
               <label className="campo campo-ancho">
                 <span>Nombres y apellidos</span>
-                <input name="nombre" autoComplete="name" required pattern=".*\S.*" maxLength={100} />
+                <input name="nombres" autoComplete="name" required pattern=".*\S.*" maxLength={100} />
               </label>
               <label className="campo">
                 <span>Tipo de documento</span>
-                <select name="tipo_doc" defaultValue="DNI">
+                <select name="tipo_documento" defaultValue="DNI">
                   <option>DNI</option>
                   <option>CE</option>
                   <option>Pasaporte</option>
@@ -85,7 +85,7 @@ export default function HojaReclamacion() {
               </label>
               <label className="campo">
                 <span>Número de documento</span>
-                <input name="num_doc" required pattern="[A-Za-z0-9]{6,15}" title="Entre 6 y 15 letras o números, sin espacios" />
+                <input name="numero_documento" required pattern="[A-Za-z0-9]{6,15}" title="Entre 6 y 15 letras o números, sin espacios" />
               </label>
               <label className="campo campo-ancho">
                 <span>Domicilio</span>
@@ -117,18 +117,18 @@ export default function HojaReclamacion() {
             <div className="form-grid">
               <label className="campo">
                 <span>Tipo</span>
-                <select name="bien" defaultValue="Servicio">
+                <select name="tipo_bien" defaultValue="Servicio">
                   <option>Servicio</option>
                   <option>Producto</option>
                 </select>
               </label>
               <label className="campo">
                 <span>Monto reclamado en soles <small>(opcional)</small></span>
-                <input name="monto" type="number" inputMode="decimal" min="0" step="0.01" />
+                <input name="monto_reclamado" type="number" inputMode="decimal" min="0" step="0.01" />
               </label>
               <label className="campo campo-ancho">
                 <span>Descripción</span>
-                <input name="descripcion" required pattern=".*\S.*" maxLength={200} placeholder="Ej.: página web para mi restaurante" />
+                <input name="descripcion_bien" required pattern=".*\S.*" maxLength={200} placeholder="Ej.: página web para mi restaurante" />
               </label>
             </div>
           </fieldset>
@@ -137,20 +137,20 @@ export default function HojaReclamacion() {
             <legend>3. Tu reclamo o queja</legend>
             <div className="form-grid">
               <label className="opcion opcion-caja">
-                <input type="radio" name="tipo" value="Reclamo" required />
+                <input type="radio" name="tipo_reclamo" value="Reclamo" required />
                 <span><b>Reclamo</b>No estoy conforme con el producto o servicio.</span>
               </label>
               <label className="opcion opcion-caja">
-                <input type="radio" name="tipo" value="Queja" />
+                <input type="radio" name="tipo_reclamo" value="Queja" />
                 <span><b>Queja</b>No estoy conforme con la atención recibida.</span>
               </label>
               <label className="campo campo-ancho">
                 <span>Qué pasó</span>
-                <textarea name="detalle" rows={5} required maxLength={1500} />
+                <textarea name="detalle_reclamo" rows={5} required maxLength={1500} />
               </label>
               <label className="campo campo-ancho">
                 <span>Qué pides</span>
-                <textarea name="pedido" rows={3} required maxLength={600} />
+                <textarea name="pedido_consumidor" rows={3} required maxLength={600} />
               </label>
             </div>
           </fieldset>
@@ -178,7 +178,7 @@ export default function HojaReclamacion() {
             {codigo && (
               <>
                 <div><dt>Código</dt><dd><strong>{codigo}</strong></dd></div>
-                <div><dt>Fecha</dt><dd>{fechaHoja(hoja.creado)}</dd></div>
+                <div><dt>Fecha</dt><dd>{fechaHoja(hoja.created_at)}</dd></div>
               </>
             )}
             {PROVEEDOR.map(([k, v]) => (

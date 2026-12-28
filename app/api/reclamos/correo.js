@@ -14,7 +14,7 @@ const tabla = (f) =>
 const cuerpo = (titulo, parrafos, r) => `<div style="font:16px/1.5 Arial,sans-serif;color:#1a1330;max-width:620px">
 <h1 style="font-size:22px">${html(titulo)}</h1>
 ${parrafos.map((p) => `<p style="white-space:pre-wrap">${html(p)}</p>`).join("")}
-${tabla([["Código", r.codigo], ["Fecha", fechaHoja(r.creado)], ...PROVEEDOR])}
+${tabla([["Código", r.codigo], ["Fecha", fechaHoja(r.created_at)], ...PROVEEDOR])}
 ${filas(r).map(([t, f]) => `<h2 style="font-size:17px;margin:22px 0 6px">${html(t)}</h2>${tabla(f)}`).join("")}
 </div>`;
 
@@ -34,9 +34,9 @@ export const avisoTitular = (r) =>
   mensaje({
     para: EMPRESA.correo,
     responderA: r.correo,
-    asunto: `${r.tipo} nuevo en el libro: ${r.codigo}`.replace("Queja nuevo", "Queja nueva"),
-    titulo: `${r.tipo} ${r.codigo}`,
-    parrafos: [`Responde a más tardar el ${limite(r.creado)}. Hazlo desde tu panel para que quede registrado.`],
+    asunto: `${r.tipo_reclamo} nuevo en el libro: ${r.codigo}`.replace("Queja nuevo", "Queja nueva"),
+    titulo: `${r.tipo_reclamo} ${r.codigo}`,
+    parrafos: [`Responde a más tardar el ${limite(r.created_at)}. Hazlo desde tu panel para que quede registrado.`],
     r,
   });
 

@@ -75,7 +75,7 @@ export default function Cuenta() {
   const cargarReclamos = useCallback(async (correo) => {
     try {
       const s = await supabase();
-      const { data, error } = await s.from("reclamos").select(COLUMNAS).eq("correo", correo.toLowerCase()).order("id", { ascending: false });
+      const { data, error } = await s.from("reclamaciones").select(COLUMNAS).eq("correo", correo.toLowerCase()).order("id", { ascending: false });
       if (error) throw error;
       setReclamos(data);
     } catch {

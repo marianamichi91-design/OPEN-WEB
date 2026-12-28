@@ -34,11 +34,11 @@ Un pedido se guarda cuando un cliente con sesión abierta lo envía desde el car
 
 ## Libro de Reclamaciones
 
-Cada hoja se guarda en la tabla `reclamos` con un código correlativo (`LR-2026-00001`). Luego sale un aviso a
+Cada hoja se guarda en la tabla `reclamaciones` con un código correlativo (`LR-2026-00001`). Luego sale un aviso a
 `openweb.pe@gmail.com` y una copia al correo del cliente. La administradora responde en `/panel` (le llega copia y
-cada respuesta queda en `reclamo_respuestas` con su fecha de envío); el cliente ve su hoja y la respuesta en `/cuenta#reclamos` si su cuenta usa el mismo correo.
+cada respuesta queda en `reclamacion_respuestas` con su fecha de envío); el cliente ve su hoja y la respuesta en `/cuenta#reclamos` si su cuenta usa el mismo correo.
 
-1. En Supabase, SQL Editor, ejecuta `supabase/reclamos.sql` (después de `esquema.sql`).
+1. En Supabase, SQL Editor, ejecuta `supabase/reclamaciones.sql` (después de `esquema.sql`).
 2. En la cuenta de Google de `openweb.pe@gmail.com`, activa la verificación en dos pasos y crea una contraseña de
    aplicación en https://myaccount.google.com/apppasswords.
 3. En Vercel, Settings → Environment Variables, guárdala como `GMAIL_CLAVE_APP` (Production, Sensitive) y vuelve a publicar.

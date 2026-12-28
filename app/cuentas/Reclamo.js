@@ -2,22 +2,22 @@ import { fechaHoja, filas, limite } from "../libro-de-reclamaciones/reclamos";
 
 // Una hoja de reclamación que se despliega al tocarla. "children" es la acción de la administradora.
 export default function Reclamo({ reclamo: r, children }) {
-  const respuestas = [...r.reclamo_respuestas].sort((a, b) => b.id - a.id);
+  const respuestas = [...r.reclamacion_respuestas].sort((a, b) => b.id - a.id);
   return (
     <details className="pedido">
       <summary>
         <span>
           <b>{r.codigo}</b>
-          <small>{fechaHoja(r.creado)}</small>
-          {children && <span className="pedido-cliente">{r.nombre}</span>}
+          <small>{fechaHoja(r.created_at)}</small>
+          {children && <span className="pedido-cliente">{r.nombres}</span>}
         </span>
         <span className="pedido-der">
-          <span className={`estado ${r.respondido ? "estado-entregado" : "estado-en_diseno"}`}>{r.respondido ? "Respondido" : "Pendiente"}</span>
-          <b>{r.tipo}</b>
+          <span className={`estado ${r.fecha_respuesta ? "estado-entregado" : "estado-en_diseno"}`}>{r.fecha_respuesta ? "Respondido" : "Pendiente"}</span>
+          <b>{r.tipo_reclamo}</b>
         </span>
       </summary>
       <div className="pedido-in">
-        {r.respondido ? (
+        {r.fecha_respuesta ? (
           respuestas.map((x) => (
             <div key={x.id}>
               <b>Respuesta de OPEN WEB</b>
@@ -30,7 +30,7 @@ export default function Reclamo({ reclamo: r, children }) {
             </div>
           ))
         ) : (
-          <p>{children ? `Responde a más tardar el ${limite(r.creado)}.` : "Te responderemos en un plazo máximo de 15 días hábiles desde que la presentaste."}</p>
+          <p>{children ? `Responde a más tardar el ${limite(r.created_at)}.` : "Te responderemos en un plazo máximo de 15 días hábiles desde que la presentaste."}</p>
         )}
         {filas(r).map(([t, f]) => (
           <div key={t}>

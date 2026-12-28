@@ -1,5 +1,5 @@
 // Lo que comparten el formulario del libro, los correos y los paneles.
-// Los nombres de los datos son los de la tabla "reclamos" (supabase/reclamos.sql).
+// Los nombres de los datos son los de la tabla "reclamaciones" (supabase/reclamaciones.sql).
 import { EMPRESA } from "../datos-empresa";
 
 export const PROVEEDOR = [
@@ -11,7 +11,7 @@ export const PROVEEDOR = [
 
 // Lo que se puede leer desde los paneles (la "clave" no se entrega).
 export const COLUMNAS =
-  "id, codigo, nombre, tipo_doc, num_doc, domicilio, telefono, correo, apoderado, bien, monto, descripcion, tipo, detalle, pedido, creado, aviso_titular, copia_cliente, respondido, reclamo_respuestas(*)";
+  "id, codigo, nombres, tipo_documento, numero_documento, domicilio, telefono, correo, apoderado, tipo_bien, monto_reclamado, descripcion_bien, tipo_reclamo, detalle_reclamo, pedido_consumidor, created_at, aviso_titular, copia_cliente, fecha_respuesta, reclamacion_respuestas(*)";
 
 export const fechaHoja = (iso) =>
   new Intl.DateTimeFormat("es-PE", { dateStyle: "long", timeStyle: "short", timeZone: "America/Lima" }).format(new Date(iso));
@@ -19,33 +19,33 @@ export const fechaHoja = (iso) =>
 export function filas(d) {
   return [
     ["1. Consumidor", [
-      ["Nombre", d.nombre],
-      ["Documento", `${d.tipo_doc} ${d.num_doc}`],
+      ["Nombre", d.nombres],
+      ["Documento", `${d.tipo_documento} ${d.numero_documento}`],
       ["Domicilio", d.domicilio],
       ["Teléfono", d.telefono],
       ["Correo", d.correo],
       ["Padre, madre o apoderado", d.apoderado],
     ]],
     ["2. Bien contratado", [
-      ["Tipo", d.bien],
-      ["Monto reclamado", d.monto && `S/ ${Number(d.monto).toFixed(2)}`],
-      ["Descripción", d.descripcion],
+      ["Tipo", d.tipo_bien],
+      ["Monto reclamado", d.monto_reclamado && `S/ ${Number(d.monto_reclamado).toFixed(2)}`],
+      ["Descripción", d.descripcion_bien],
     ]],
     ["3. Detalle", [
-      ["Tipo", d.tipo],
-      ["Detalle", d.detalle],
-      ["Pedido", d.pedido],
+      ["Tipo", d.tipo_reclamo],
+      ["Detalle", d.detalle_reclamo],
+      ["Pedido", d.pedido_consumidor],
     ]],
     // La respuesta va aparte: en la hoja recién presentada este espacio dice que está pendiente.
     ["4. Acciones u observaciones del proveedor", [
-      ["Respuesta", d.respondido ? `Respondida el ${fechaHoja(d.respondido)}` : "Pendiente"],
+      ["Respuesta", d.fecha_respuesta ? `Respondida el ${fechaHoja(d.fecha_respuesta)}` : "Pendiente"],
     ]],
   ].map(([t, f]) => [t, f.filter(([, v]) => v)]);
 }
 
 export const textoHoja = (d) =>
   [
-    ...(d.codigo ? [`Código: ${d.codigo}`, `Fecha: ${fechaHoja(d.creado)}`] : []),
+    ...(d.codigo ? [`Código: ${d.codigo}`, `Fecha: ${fechaHoja(d.created_at)}`] : []),
     ...filas(d).flatMap(([t, f]) => ["", t, ...f.map(([k, v]) => `${k}: ${v}`)]),
   ].join("\n");
 

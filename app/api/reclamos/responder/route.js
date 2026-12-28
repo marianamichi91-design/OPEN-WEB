@@ -10,7 +10,7 @@ export async function POST(req) {
   if (!token) return fallo("sesion", 401);
   if (!Number.isInteger(id) || typeof respuesta !== "string" || !respuesta.trim()) return fallo("datos", 400);
 
-  const { data: r, error } = await llamar("responder_reclamo", { p_id: id, p_texto: respuesta, p_acciones: typeof acciones === "string" ? acciones : "" }, token);
+  const { data: r, error } = await llamar("responder_reclamacion", { p_id: id, p_texto: respuesta, p_acciones: typeof acciones === "string" ? acciones : "" }, token);
   if (error) return fallo("servidor", error.code === "42501" ? 403 : 503);
   const correo = await enviar(respuestaCliente(r));
   if (correo) {
