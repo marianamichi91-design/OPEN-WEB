@@ -28,6 +28,7 @@ alter table public.reclamaciones
   add column if not exists apoderado text not null default '',
   add column if not exists aviso_titular boolean not null default false, -- salió el correo a OPEN WEB
   add column if not exists copia_cliente boolean not null default false, -- salió la copia al cliente
+  alter column estado set default 'pendiente',                          -- la tabla original lo tenía con comillas de más
   alter column nombres set not null,
   alter column tipo_documento set not null,
   alter column numero_documento set not null,
