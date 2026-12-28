@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Privacidad() {
   return (
-    <LegalLayout titulo="Política de privacidad" actualizado={CUENTAS_ACTIVAS ? "25 de diciembre de 2026" : "21 de diciembre de 2026"}>
+    <LegalLayout titulo="Política de privacidad" actualizado="27 de diciembre de 2026">
       <p>
         En OPEN WEB cuidamos tus datos personales. Esta página explica qué datos recibimos, para
         qué los usamos y qué derechos tienes, de acuerdo con la Ley N.° 29733, Ley de Protección
@@ -30,10 +30,13 @@ export default function Privacidad() {
         mensajes y la información que compartas sobre tu negocio.
       </p>
       <p>
-        Los formularios de registro y del Libro de Reclamaciones preparan un mensaje de WhatsApp
-        con lo que escribiste. El sitio no guarda esos datos: los recibimos solo si envías el
-        mensaje. En el Libro de Reclamaciones pedimos además tu documento de identidad, domicilio
-        y correo, para identificarte y responderte.
+        El formulario de registro prepara un mensaje de WhatsApp con lo que escribiste. El sitio no
+        guarda esos datos: los recibimos solo si envías el mensaje.
+      </p>
+      <p>
+        En el Libro de Reclamaciones pedimos tu nombre, documento de identidad, domicilio y correo,
+        para identificarte y responderte. Al registrar tu hoja la guardamos en Supabase, cuyos
+        servidores pueden estar fuera del Perú, y la enviamos por Gmail a nuestro correo y al tuyo.
       </p>
 
       {CUENTAS_ACTIVAS && (
@@ -60,7 +63,7 @@ export default function Privacidad() {
       <h2>Con quién los compartimos</h2>
       <p>
         Solo usamos los servicios necesarios para atenderte, como WhatsApp, que pertenece a
-        Meta y tiene su propia política de privacidad{CUENTAS_ACTIVAS && ", y Supabase, para las cuentas"}. Podemos compartir datos si una autoridad
+        Meta y tiene su propia política de privacidad, Supabase, para guardar los reclamos{CUENTAS_ACTIVAS && " y las cuentas"}, y Gmail, de Google, para los correos. Podemos compartir datos si una autoridad
         competente lo exige por ley.
       </p>
 

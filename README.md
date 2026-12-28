@@ -32,6 +32,20 @@ En Supabase, Authentication → URL Configuration, agrega la dirección del siti
 
 Un pedido se guarda cuando un cliente con sesión abierta lo envía desde el carrito. Sin sesión, llega solo por WhatsApp.
 
+## Libro de Reclamaciones
+
+Cada hoja se guarda en la tabla `reclamos` con un código correlativo (`LR-2026-00001`). Luego sale un aviso a
+`openweb.pe@gmail.com` y una copia al correo del cliente. La administradora responde en `/panel` (le llega copia y
+cada respuesta queda en `reclamo_respuestas` con su fecha de envío); el cliente ve su hoja y la respuesta en `/cuenta#reclamos` si su cuenta usa el mismo correo.
+
+1. En Supabase, SQL Editor, ejecuta `supabase/reclamos.sql` (después de `esquema.sql`).
+2. En la cuenta de Google de `openweb.pe@gmail.com`, activa la verificación en dos pasos y crea una contraseña de
+   aplicación en https://myaccount.google.com/apppasswords.
+3. En Vercel, Settings → Environment Variables, guárdala como `GMAIL_CLAVE_APP` (Production, Sensitive) y vuelve a publicar.
+
+Sin `GMAIL_CLAVE_APP` las hojas se guardan igual, pero no salen correos. No desactives «Confirm email» en
+Supabase: es lo que impide ver los reclamos de otra persona registrándose con su correo.
+
 ### Si el registro muestra un código
 
 - `sin_respuesta`: `NEXT_PUBLIC_SUPABASE_URL` está mal (debe ser `https://xxxx.supabase.co`), o el proyecto está pausado o fue eliminado.

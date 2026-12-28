@@ -7,5 +7,6 @@ export const EMPRESA = {
   titular: "Mariana Sulbaran", // nombre corto, para el pie de página
   titularCompleto: "Mariana Lisneth Sulbaran", // como figura en SUNAT, para el Libro de Reclamaciones
   ruc: "15616336549",
+  correo: "openweb.pe@gmail.com", // recibe los reclamos y envía las copias
   direccion: "Lima, Perú", // falta: calle, número y distrito
 };
