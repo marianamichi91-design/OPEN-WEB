@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Pedido from "../cuentas/Pedido";
+import Reclamo from "../cuentas/Reclamo";
+import { COLUMNAS } from "../libro-de-reclamaciones/reclamos";
 import { supabase } from "../cuentas/supabase";
 import { ESTADOS, fecha, llamar, numero, soles, totalTarifario } from "../cuentas/pedidos";
 
@@ -54,10 +56,63 @@ function Actualizar({ pedido, alGuardar }) {
   );
 }
 
+// Guarda la respuesta y se la envía al cliente por correo.
+function Responder({ reclamo: r, alGuardar }) {
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
+
+  const enviar = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const { respuesta, acciones } = Object.fromEntries(new FormData(form));
+    if (!window.confirm(`¿Enviar esta respuesta a ${r.correo}?`)) return;
+    setEnviando(true);
+    setError("");
+    setAviso("");
+    try {
+      const { auth } = await supabase();
+      const { data } = await auth.getSession();
+      const res = await fetch("/api/reclamos/responder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token ?? ""}` },
+        body: JSON.stringify({ id: r.id, respuesta, acciones }),
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      if ((await res.json()).enviado) setAviso(`La respuesta se guardó y se envió a ${r.correo}. Te llegó una copia.`);
+      else setError(`La respuesta se guardó, pero el correo no salió. Escríbele tú a ${r.correo}.`);
+      await alGuardar().catch(() => {});
+    } catch {
+      setError("No pudimos confirmar el envío. Actualiza la página para ver si la respuesta se guardó.");
+    }
+    setEnviando(false);
+  };
+
+  return (
+    <form className="panel-actualizar" onSubmit={enviar}>
+      {!r.aviso_titular && <p className="acceso-error">El aviso de esta hoja no llegó a tu correo.</p>}
+      {!r.copia_cliente && <p className="acceso-error">La copia no se envió al cliente. Reenvíasela a {r.correo}.</p>}
+      <label className="campo">
+        <span>{r.fecha_respuesta ? "Enviar otra respuesta" : "Tu respuesta"}</span>
+        <textarea name="respuesta" rows={5} required maxLength={2800} />
+      </label>
+      <label className="campo">
+        <span>Acciones u observaciones <small>(opcional, el cliente las verá)</small></span>
+        <textarea name="acciones" rows={3} maxLength={2000} />
+      </label>
+      <button type="submit" className="btn acceso-btn" disabled={enviando}>{enviando ? "Enviando…" : "Guardar y enviar al cliente"}</button>
+      <p className="acceso-error" role="alert">{error}</p>
+      <p role="status">{aviso}</p>
+    </form>
+  );
+}
+
 export default function Panel() {
   const [acceso, setAcceso] = useState("cargando"); // cargando, sin-sesion, sin-permiso, error, listo
   const [vista, setVista] = useState("pedidos");
   const [pedidos, setPedidos] = useState([]);
+  const [reclamos, setReclamos] = useState([]);
   const [clientes, setClientes] = useState([]);
   const [filtro, setFiltro] = useState("");
   const [busqueda, setBusqueda] = useState("");
@@ -65,14 +120,17 @@ export default function Panel() {
   const cargar = useCallback(async () => {
     const s = await supabase();
     // Supabase entrega hasta 1000 filas por consulta: se piden por partes.
-    const todos = [];
-    for (let i = 0; ; i += 500) {
-      const { data, error } = await s.from("pedidos").select("*, historial(*)").order("id", { ascending: false }).range(i, i + 499);
-      if (error) throw error;
-      todos.push(...data);
-      if (data.length < 500) break;
-    }
-    setPedidos(todos);
+    const traer = async (tabla, columnas) => {
+      const todos = [];
+      for (let i = 0; ; i += 500) {
+        const { data, error } = await s.from(tabla).select(columnas).order("id", { ascending: false }).range(i, i + 499);
+        if (error) throw error;
+        todos.push(...data);
+        if (data.length < 500) return todos;
+      }
+    };
+    setPedidos(await traer("pedidos", "*, historial(*)"));
+    setReclamos(await traer("reclamaciones", COLUMNAS));
     setClientes(await llamar("listar_clientes"));
   }, []);
 
@@ -96,7 +154,7 @@ export default function Panel() {
     const [titulo, texto, enlace, boton] = {
       "sin-sesion": ["Inicia sesión", "Entra con tu cuenta de administradora para ver el panel.", "/ingresar", "Ir a iniciar sesión"],
       "sin-permiso": ["No tienes acceso", "Esta cuenta no es de administradora.", "/cuenta", "Ir a mi cuenta"],
-      error: ["No pudimos abrir el panel", "Falta preparar la base de datos (supabase/esquema.sql) o no hay conexión.", "/panel", "Volver a intentar"],
+      error: ["No pudimos abrir el panel", "Falta preparar la base de datos (supabase/esquema.sql y supabase/reclamaciones.sql) o no hay conexión.", "/panel", "Volver a intentar"],
     }[acceso];
     return (
       <div className="acceso">
@@ -114,6 +172,8 @@ export default function Panel() {
   const vistos = pedidos.filter(
     (p) => (!filtro || p.estado === filtro) && coincide(numero(p.id), p.nombre, p.correo, p.celular, p.negocio)
   );
+  const hojas = reclamos.filter((r) => coincide(r.codigo, r.nombres, r.correo, r.telefono, r.numero_documento));
+  const pendientes = reclamos.filter((r) => !r.fecha_respuesta).length;
   const gente = clientes.filter((c) => coincide(c.nombre, c.correo, c.celular, c.negocio));
 
   return (
@@ -124,11 +184,12 @@ export default function Panel() {
       </div>
       <div className="panel-chips" role="group" aria-label="Qué ver">
         <button type="button" aria-pressed={vista === "pedidos"} onClick={() => setVista("pedidos")}>Pedidos <b>{pedidos.length}</b></button>
+        <button type="button" aria-pressed={vista === "reclamos"} onClick={() => setVista("reclamos")}>Reclamos <b>{reclamos.length}</b>{pendientes > 0 && ` (${pendientes} sin responder)`}</button>
         <button type="button" aria-pressed={vista === "clientes"} onClick={() => setVista("clientes")}>Clientes <b>{clientes.length}</b></button>
       </div>
       <label className="campo">
         <span>Buscar</span>
-        <input type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Nombre, correo, celular o número de pedido" />
+        <input type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Nombre, correo, celular, número de pedido o código de reclamo" />
       </label>
 
       {vista === "pedidos" && (
@@ -164,6 +225,19 @@ export default function Panel() {
               </p>
               <Actualizar pedido={p} alGuardar={cargar} />
             </Pedido>
+          ))}
+        </>
+      )}
+
+      {vista === "reclamos" && (
+        <>
+          {!hojas.length && (
+            <p className="form cuenta-vacio">{reclamos.length ? "Ningún reclamo coincide." : "Aún no hay reclamos ni quejas."}</p>
+          )}
+          {hojas.map((r) => (
+            <Reclamo key={r.id} reclamo={r}>
+              <Responder reclamo={r} alGuardar={cargar} />
+            </Reclamo>
           ))}
         </>
       )}

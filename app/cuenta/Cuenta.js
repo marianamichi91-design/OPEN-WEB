@@ -1,16 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CircleQuestionMark, House, KeyRound, LayoutDashboard, LogOut, Package, Store, UserRound } from "lucide-react";
+import { BookOpen, CircleQuestionMark, House, KeyRound, LayoutDashboard, LogOut, Package, Store, UserRound } from "lucide-react";
 import CampoClave from "../cuentas/CampoClave";
 import Pedido from "../cuentas/Pedido";
+import Reclamo from "../cuentas/Reclamo";
 import { mensajeError, supabase } from "../cuentas/supabase";
 import { llamar, numero } from "../cuentas/pedidos";
+import { COLUMNAS } from "../libro-de-reclamaciones/reclamos";
 import { CATEGORIAS, WHATSAPP_NUMERO } from "../cotizador/precios";
 
 const SECCIONES = [
   { id: "inicio", texto: "Inicio", Ico: House },
   { id: "pedidos", texto: "Mis pedidos", Ico: Package },
+  { id: "reclamos", texto: "Mis reclamos", Ico: BookOpen },
   { id: "datos", texto: "Datos personales", Ico: UserRound },
   { id: "negocio", texto: "Mi negocio", Ico: Store },
   { id: "clave", texto: "Contraseña", Ico: KeyRound },
@@ -54,6 +57,7 @@ export default function Cuenta() {
   const [seccion, setSeccion] = useState("inicio");
   const [perfil, setPerfil] = useState({});
   const [pedidos, setPedidos] = useState(undefined); // undefined: cargando; null: error
+  const [reclamos, setReclamos] = useState(undefined); // igual que pedidos
   const [admin, setAdmin] = useState(false);
   const [error, setError] = useState("");
 
@@ -65,6 +69,17 @@ export default function Cuenta() {
       setPedidos(data);
     } catch {
       setPedidos(null);
+    }
+  }, []);
+
+  const cargarReclamos = useCallback(async (correo) => {
+    try {
+      const s = await supabase();
+      const { data, error } = await s.from("reclamaciones").select(COLUMNAS).eq("correo", correo.toLowerCase()).order("id", { ascending: false });
+      if (error) throw error;
+      setReclamos(data);
+    } catch {
+      setReclamos(null);
     }
   }, []);
 
@@ -91,13 +106,14 @@ export default function Cuenta() {
         setUsuario(u);
         if (!u) return;
         cargarPedidos(u.id);
+        cargarReclamos(u.email);
         setAdmin(Boolean(await llamar("es_admin").catch(() => false)));
       } catch {
         setUsuario((u) => u ?? null);
       }
     })();
     return () => window.removeEventListener("hashchange", elegir);
-  }, [cargarPedidos]);
+  }, [cargarPedidos, cargarReclamos]);
 
   if (usuario === undefined) return <p className="acceso" role="status">Cargando tu cuenta…</p>;
 
@@ -175,7 +191,7 @@ export default function Cuenta() {
     <div className="contenedor cuenta">
       <nav className="cuenta-menu" aria-label="Mi cuenta">
         {admin && (
-          <a href="/panel"><LayoutDashboard size={22} aria-hidden="true" /> Panel de pedidos</a>
+          <a href="/panel"><LayoutDashboard size={22} aria-hidden="true" /> Panel de administración</a>
         )}
         {SECCIONES.map(({ id, texto, Ico }) => (
           <a key={id} href={`#${id}`} aria-current={seccion === id ? "page" : undefined}>
@@ -210,6 +226,18 @@ export default function Cuenta() {
           <>
             <h1>Mis pedidos</h1>
             {lista()}
+          </>
+        )}
+
+        {seccion === "reclamos" && (
+          <>
+            <h1>Mis reclamos</h1>
+            <p>Aquí están las hojas que presentaste con el correo {usuario.email}, y nuestra respuesta.</p>
+            {reclamos === undefined && <p role="status">Cargando tus reclamos…</p>}
+            {reclamos === null && <p className="acceso-error" role="alert">No pudimos cargar tus reclamos. Vuelve a intentar en unos minutos.</p>}
+            {reclamos?.length === 0 && <p className="form cuenta-vacio">No tienes reclamos ni quejas.</p>}
+            {reclamos?.map((r) => <Reclamo key={r.id} reclamo={r} />)}
+            <p><a href="/libro-de-reclamaciones">Presentar un reclamo o queja</a></p>
           </>
         )}
 

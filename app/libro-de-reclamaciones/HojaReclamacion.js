@@ -2,88 +2,63 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Printer, ArrowLeft } from "lucide-react";
-import { EMPRESA } from "../datos-empresa";
 import { WHATSAPP_NUMERO } from "../cotizador/precios";
 import { Icono, whatsapp } from "../components/iconos";
-
-const PROVEEDOR = [
-  ["Proveedor", EMPRESA.nombre],
-  ["Titular", EMPRESA.titularCompleto],
-  ["RUC", EMPRESA.ruc],
-  ["Dirección", EMPRESA.direccion],
-].filter(([, v]) => v);
-
-// Código único de la hoja, ej.: OW-20261221-7KQ2M. Sin letras que se confundan (0/O, 1/I).
-function nuevoCodigo(fecha) {
-  const letras = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-  const azar = Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => letras[b % 32]).join("");
-  const dia = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Lima" }).format(fecha).replaceAll("-", "");
-  return `OW-${dia}-${azar}`;
-}
-
-function filas(d) {
-  return [
-    ["1. Consumidor", [
-      ["Nombre", d.nombre],
-      ["Documento", `${d.tipoDoc} ${d.numDoc}`],
-      ["Domicilio", d.domicilio],
-      ["Teléfono", d.telefono],
-      ["Correo", d.correo],
-      ["Padre, madre o apoderado", d.apoderado],
-    ]],
-    ["2. Bien contratado", [
-      ["Tipo", d.bien],
-      ["Monto reclamado", d.monto && `S/ ${d.monto}`],
-      ["Descripción", d.descripcion],
-    ]],
-    ["3. Detalle", [
-      ["Tipo", d.tipo],
-      ["Detalle", d.detalle],
-      ["Pedido", d.pedido],
-    ]],
-  ].map(([t, f]) => [t, f.filter(([, v]) => v)]);
-}
+import { PROVEEDOR, fechaHoja, filas, textoHoja } from "./reclamos";
 
 export default function HojaReclamacion() {
-  const [hoja, setHoja] = useState(null);
+  const [hoja, setHoja] = useState(null); // lo escrito y, al registrarse, su código y fecha
+  const [clave, setClave] = useState("");
   const [editando, setEditando] = useState(true);
+  const [enviando, setEnviando] = useState(false);
+  const [error, setError] = useState("");
   const [menor, setMenor] = useState(false);
   const resumen = useRef(null);
+  const codigo = hoja?.codigo;
 
   useEffect(() => {
     if (!editando) resumen.current?.focus();
-  }, [editando]);
+  }, [editando, codigo]);
 
   const revisar = (e) => {
     e.preventDefault();
-    const datos = Object.fromEntries(
-      [...new FormData(e.currentTarget)].map(([k, v]) => [k, v.trim()])
-    );
-    const ahora = new Date();
-    setHoja({
-      datos,
-      codigo: hoja?.codigo ?? nuevoCodigo(ahora),
-      fecha: new Intl.DateTimeFormat("es-PE", {
-        dateStyle: "long", timeStyle: "short", timeZone: "America/Lima",
-      }).format(ahora),
-    });
+    setHoja(Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, v.trim()])));
+    // Identifica este envío: si se corta la conexión y se reintenta, la hoja no se duplica.
+    setClave(crypto.randomUUID());
+    setError("");
     setEditando(false);
   };
 
-  const texto = hoja && [
-    "*LIBRO DE RECLAMACIONES – OPEN WEB*",
-    `Código: ${hoja.codigo}`,
-    `Fecha: ${hoja.fecha}`,
-    ...filas(hoja.datos).flatMap(([t, f]) => ["", `*${t}*`, ...f.map(([k, v]) => `${k}: ${v}`)]),
-  ].join("\n");
+  const registrar = async () => {
+    setEnviando(true);
+    setError("");
+    try {
+      const res = await fetch("/api/reclamos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ clave, datos: hoja }),
+        signal: AbortSignal.timeout(60000),
+      });
+      const r = await res.json();
+      if (!res.ok) throw new Error(r.error);
+      setHoja(r);
+    } catch (e) {
+      setError(
+        e.message === "datos"
+          ? "Hay un dato que no es válido. Pulsa «Corregir datos» y revísalo."
+          : "No pudimos registrar tu hoja. Vuelve a intentar o envíanosla por WhatsApp."
+      );
+    }
+    setEnviando(false);
+  };
 
   return (
     <>
       {/* Se oculta (no se borra) al revisar, para que "Corregir datos" conserve lo escrito. */}
       <div hidden={!editando}>
         <p>
-          Completa la hoja, revísala y envíanosla por WhatsApp. Te responderemos en un plazo
-          máximo de 15 días hábiles.
+          Completa la hoja, revísala y regístrala. Te enviaremos una copia a tu correo y te
+          responderemos en un plazo máximo de 15 días hábiles.
         </p>
         <dl className="hoja-datos hoja-proveedor">
           {PROVEEDOR.map(([k, v]) => (
@@ -97,11 +72,11 @@ export default function HojaReclamacion() {
             <div className="form-grid">
               <label className="campo campo-ancho">
                 <span>Nombres y apellidos</span>
-                <input name="nombre" autoComplete="name" required pattern=".*\S.*" maxLength={100} />
+                <input name="nombres" autoComplete="name" required pattern=".*\S.*" maxLength={100} />
               </label>
               <label className="campo">
                 <span>Tipo de documento</span>
-                <select name="tipoDoc" defaultValue="DNI">
+                <select name="tipo_documento" defaultValue="DNI">
                   <option>DNI</option>
                   <option>CE</option>
                   <option>Pasaporte</option>
@@ -110,15 +85,15 @@ export default function HojaReclamacion() {
               </label>
               <label className="campo">
                 <span>Número de documento</span>
-                <input name="numDoc" required pattern="[A-Za-z0-9]{6,15}" title="Entre 6 y 15 letras o números, sin espacios" />
+                <input name="numero_documento" required pattern="[A-Za-z0-9]{6,15}" title="Entre 6 y 15 letras o números, sin espacios" />
               </label>
               <label className="campo campo-ancho">
                 <span>Domicilio</span>
                 <input name="domicilio" autoComplete="street-address" required pattern=".*\S.*" maxLength={160} />
               </label>
               <label className="campo">
-                <span>Teléfono</span>
-                <input name="telefono" type="tel" autoComplete="tel" required pattern="[0-9+ ]{6,16}" title="Escribe tu número, solo con dígitos" />
+                <span>Teléfono <small>(opcional)</small></span>
+                <input name="telefono" type="tel" autoComplete="tel" pattern="[0-9+ ]{6,16}" title="Escribe tu número, solo con dígitos" />
               </label>
               <label className="campo">
                 <span>Correo electrónico</span>
@@ -142,18 +117,18 @@ export default function HojaReclamacion() {
             <div className="form-grid">
               <label className="campo">
                 <span>Tipo</span>
-                <select name="bien" defaultValue="Servicio">
+                <select name="tipo_bien" defaultValue="Servicio">
                   <option>Servicio</option>
                   <option>Producto</option>
                 </select>
               </label>
               <label className="campo">
                 <span>Monto reclamado en soles <small>(opcional)</small></span>
-                <input name="monto" type="number" inputMode="decimal" min="0" step="0.01" />
+                <input name="monto_reclamado" type="number" inputMode="decimal" min="0" step="0.01" />
               </label>
               <label className="campo campo-ancho">
                 <span>Descripción</span>
-                <input name="descripcion" required pattern=".*\S.*" maxLength={200} placeholder="Ej.: página web para mi restaurante" />
+                <input name="descripcion_bien" required pattern=".*\S.*" maxLength={200} placeholder="Ej.: página web para mi restaurante" />
               </label>
             </div>
           </fieldset>
@@ -162,20 +137,20 @@ export default function HojaReclamacion() {
             <legend>3. Tu reclamo o queja</legend>
             <div className="form-grid">
               <label className="opcion opcion-caja">
-                <input type="radio" name="tipo" value="Reclamo" required />
+                <input type="radio" name="tipo_reclamo" value="Reclamo" required />
                 <span><b>Reclamo</b>No estoy conforme con el producto o servicio.</span>
               </label>
               <label className="opcion opcion-caja">
-                <input type="radio" name="tipo" value="Queja" />
+                <input type="radio" name="tipo_reclamo" value="Queja" />
                 <span><b>Queja</b>No estoy conforme con la atención recibida.</span>
               </label>
               <label className="campo campo-ancho">
                 <span>Qué pasó</span>
-                <textarea name="detalle" rows={5} required maxLength={1500} />
+                <textarea name="detalle_reclamo" rows={5} required maxLength={1500} />
               </label>
               <label className="campo campo-ancho">
                 <span>Qué pides</span>
-                <textarea name="pedido" rows={3} required maxLength={600} />
+                <textarea name="pedido_consumidor" rows={3} required maxLength={600} />
               </label>
             </div>
           </fieldset>
@@ -187,17 +162,30 @@ export default function HojaReclamacion() {
       {!editando && hoja && (
         <section className="hoja" aria-labelledby="hoja-tit">
           <h2 id="hoja-tit" ref={resumen} tabIndex={-1}>Hoja de reclamación</h2>
-          <p className="hoja-falta">
-            <strong>Falta un paso:</strong> envíala por WhatsApp para que la recibamos.
-          </p>
+          {codigo ? (
+            <p className="hoja-lista" role="status">
+              <strong>Tu hoja quedó registrada con el código {codigo}.</strong>{" "}
+              {hoja.copia_cliente
+                ? `Enviamos una copia a ${hoja.correo}. Si no la ves, revisa la carpeta de spam.`
+                : "No pudimos enviarte la copia por correo: imprímela o guárdala en PDF."}
+            </p>
+          ) : (
+            <p className="hoja-falta">
+              <strong>Falta un paso:</strong> revisa tus datos y pulsa «Registrar mi hoja».
+            </p>
+          )}
           <dl className="hoja-datos">
-            <div><dt>Código</dt><dd><strong>{hoja.codigo}</strong></dd></div>
-            <div><dt>Fecha</dt><dd>{hoja.fecha}</dd></div>
+            {codigo && (
+              <>
+                <div><dt>Código</dt><dd><strong>{codigo}</strong></dd></div>
+                <div><dt>Fecha</dt><dd>{fechaHoja(hoja.created_at)}</dd></div>
+              </>
+            )}
             {PROVEEDOR.map(([k, v]) => (
               <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
-          {filas(hoja.datos).map(([t, f]) => (
+          {filas(hoja).map(([t, f]) => (
             <div key={t}>
               <h3>{t}</h3>
               <dl className="hoja-datos">
@@ -207,21 +195,32 @@ export default function HojaReclamacion() {
               </dl>
             </div>
           ))}
+          <p className="hoja-error" role="alert">{error}</p>
           <div className="hoja-acciones">
-            <a
-              className="btn btn-wsp"
-              href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icono d={whatsapp} size={20} /> Enviar por WhatsApp
-            </a>
-            <button type="button" className="btn-linea" onClick={() => window.print()}>
-              <Printer size={18} aria-hidden="true" /> Imprimir o guardar en PDF
-            </button>
-            <button type="button" className="btn-linea" onClick={() => setEditando(true)}>
-              <ArrowLeft size={18} aria-hidden="true" /> Corregir datos
-            </button>
+            {!codigo && (
+              <button type="button" className="btn hoja-registrar" onClick={registrar} disabled={enviando}>
+                {enviando ? "Registrando…" : "Registrar mi hoja"}
+              </button>
+            )}
+            {(codigo || error) && (
+              <a
+                className="btn btn-wsp"
+                href={`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(`LIBRO DE RECLAMACIONES – OPEN WEB\n${textoHoja(hoja)}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icono d={whatsapp} size={20} /> {codigo ? "Avisar también por WhatsApp" : "Enviar por WhatsApp"}
+              </a>
+            )}
+            {codigo ? (
+              <button type="button" className="btn-linea" onClick={() => window.print()}>
+                <Printer size={18} aria-hidden="true" /> Imprimir o guardar en PDF
+              </button>
+            ) : (
+              <button type="button" className="btn-linea" onClick={() => setEditando(true)} disabled={enviando}>
+                <ArrowLeft size={18} aria-hidden="true" /> Corregir datos
+              </button>
+            )}
           </div>
         </section>
       )}

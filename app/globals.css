@@ -2645,6 +2645,36 @@ body {
   margin: 14px 0 20px;
 }
 
+.legal .hoja-lista {
+  background: #dcf3e4;
+  color: #14532d;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 14px 0 20px;
+}
+
+.legal .hoja-error {
+  margin: 20px 0 0;
+  color: #a3122e;
+  font-weight: 600;
+}
+
+.legal .hoja-error:empty {
+  display: none;
+}
+
+.hoja-registrar {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.legal .pedido .reclamo-texto {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .hoja-acciones {
   display: flex;
   flex-wrap: wrap;
@@ -2737,7 +2767,7 @@ body {
 
 /* Al imprimir la hoja de reclamación solo sale la hoja */
 @media print {
-  body:has(.hoja) :is(.cabecera, .pie, .wsp, .hoja-acciones, .hoja-falta) {
+  body:has(.hoja) :is(.cabecera, .pie, .wsp, .hoja-acciones, .hoja-falta, .hoja-lista) {
     display: none;
   }
 
